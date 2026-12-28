@@ -123,44 +123,15 @@ main>header{text-shadow:0 1px 3px #000,0 0 8px #000b;background:var(--head,var(-
 button,a,select,input,label,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button,.btn,a.fig{transition:transform .12s ease,opacity .12s ease}button:active:not(:disabled),.btn:active,a.fig:active{transform:scale(.97)}
 body.inroom header{display:none}
-#room{color:#f6efe6;border-radius:16px;overflow:hidden;background:#141116;max-width:1000px;margin:0 auto}
+#room{color:#f6efe6;border-radius:16px;overflow:hidden;background:#141116;margin:0 auto;padding-bottom:10px}
 #room h2{margin:0;color:#fff;font-size:20px}#room .mut{color:#d8cfc4}
-.rmhead,.rmnav{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px}
-.rmnav strong{color:#fff;text-align:center}.rmnav{padding-top:0}#stage{margin-bottom:64px}
-#room .rmhead button,#room .rmnav button,#rmtools button,.tvbar button{min-height:40px;min-width:44px;padding:6px 12px;border-radius:8px;border:1px solid #ffffff55;background:#00000066;color:#fff;font-weight:700}#rmedit[aria-pressed=true]{background:var(--red)!important}
-#rmbar{position:sticky;top:4px;z-index:5;margin:0 6px 8px;padding:8px 10px;border-radius:10px;background:#000e;font-size:14px}#rmtools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}#rmtools[hidden],#rmbar[hidden]{display:none}
-#stage{display:grid;grid-template-columns:5% minmax(0,1fr) 5%;grid-template-rows:34px auto 70px;touch-action:pan-y;overflow:hidden}
-.ceil{grid-column:1/4;background:radial-gradient(circle at 20% 45%,#fff 0 3px,#fff3c877 7px,transparent 26px),radial-gradient(circle at 50% 45%,#fff 0 3px,#fff3c877 7px,transparent 26px),radial-gradient(circle at 80% 45%,#fff 0 3px,#fff3c877 7px,transparent 26px),linear-gradient(#0b0a0d,#221e27);clip-path:polygon(0 0,100% 0,95% 100%,5% 100%)}
-#wall{grid-column:2;grid-row:2;min-width:0;padding:10px 4px 0;background:radial-gradient(ellipse 60% 240px at 50% 0,#fff0cc2e,transparent),linear-gradient(#26222c,#19161e)}
-#room .side{grid-row:2/3;padding:0;margin:0;border:0;border-radius:0;min-height:0;min-width:0;background:repeating-linear-gradient(#0000 0 58px,#cfeaff88 58px 61px,#0009 61px 70px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .14' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .08 0 0 0 0 .03 1.5 0 0 0 -.25'/%3E%3C/filter%3E%3Crect width='300' height='300' fill='%235a361b'/%3E%3Crect width='300' height='300' filter='url(%23w)'/%3E%3C/svg%3E");filter:brightness(.55)}
-.side.l{grid-column:1;clip-path:polygon(0 0,100% 2%,100% 100%,0 calc(100% + 0px))}.side.r{grid-column:3;clip-path:polygon(0 2%,100% 0,100% 100%,0 100%)}
-.floor{grid-column:1/4;grid-row:3;clip-path:polygon(5% 0,95% 0,100% 100%,0 100%);background:linear-gradient(#000a,#0000 60%),repeating-linear-gradient(90deg,#0000 0 46px,#0007 46px 48px),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .14' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .08 0 0 0 0 .03 1.5 0 0 0 -.25'/%3E%3C/filter%3E%3Crect width='300' height='300' fill='%235a361b'/%3E%3Crect width='300' height='300' filter='url(%23w)'/%3E%3C/svg%3E")}
-#neon{margin:2px auto 10px;text-align:center;font:800 italic clamp(18px,5.5vw,34px)/1.2 system-ui,sans-serif;color:#fff;text-shadow:0 0 4px #fff,0 0 12px var(--red),0 0 26px var(--red),0 0 44px var(--red)}
-.tv{position:relative;width:94%;max-width:720px;margin:0 auto;aspect-ratio:16/9;background:#000;border:7px solid #0a0a0c;border-radius:6px;box-shadow:0 0 0 1px #555,0 0 28px #6fb4ff55,0 14px 22px #000a}
-.tv video{width:100%;height:100%;object-fit:contain;background:#000}.tv video[hidden]{display:none}
-#room #tvempty{position:absolute;inset:0;width:100%;border:0;background:radial-gradient(ellipse at 30% 20%,#2a3550,#05070c 75%);color:#cfe0ff;font-weight:700}#room #tvempty[hidden]{display:none}
-.tvbar{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px 0}#tvmsg{text-align:center;font-size:13px}#tvmsg:empty{display:none}
-.cab{margin:0 auto;padding:6px 5px 8px;border-radius:6px;box-shadow:0 14px 22px #000b}
-.cab.wood{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .14' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .08 0 0 0 0 .03 1.5 0 0 0 -.25'/%3E%3C/filter%3E%3Crect width='300' height='300' fill='%235a361b'/%3E%3Crect width='300' height='300' filter='url(%23w)'/%3E%3C/svg%3E");box-shadow:0 14px 22px #000b,inset 0 0 0 1px #ffd9a055}
-.cab.white,.cab.cube{background:linear-gradient(#f4f1ea,#cfcac0)}
-.cab.black{background:#08080a;box-shadow:0 0 0 1px #777,0 0 18px #e5091466,0 14px 22px #000b}
-.shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:5px 2px 0;margin-bottom:6px;border-bottom:8px solid #3a2411;background:radial-gradient(ellipse 80% 55% at 50% 0,#fff6dc55,transparent),linear-gradient(#24212a,#0d0c11);box-shadow:inset 0 9px 10px -6px #000}
-.shelf:last-child{margin-bottom:0}
-.white .shelf,.cube .shelf{border-bottom-color:#ded9ce;background:radial-gradient(ellipse 80% 55% at 50% 0,#ffffff66,transparent),linear-gradient(#8d887f,#b9b4aa)}
-.cube .shelf{gap:5px}.cube .slot:not(:last-child){box-shadow:3px 0 0 #ded9ce!important}
-.black .shelf{border-bottom-color:#9fd4ff99;border-top:2px solid #ff2b3a;background:linear-gradient(115deg,#0000 30%,#ffffff17 40%,#0000 52%),linear-gradient(#2a1014,#07070a 60%)}
-#room .slot{display:flex;flex-direction:column;min-width:0;padding:0;margin:0;border:0;border-radius:3px;background:none;color:#fff;min-height:0;box-shadow:none}
-.niche{position:relative;width:100%;aspect-ratio:10/17}
-#room .niche img{position:absolute;margin:0;background:none;border:0;border-radius:0;aspect-ratio:auto;max-width:none}
-#room .niche .bx{left:2%;top:0;width:96%;height:90%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 2px 3px #000b)}
-.niche .bx.none{position:absolute;inset:8% 8% 10%;border:1px solid #ffffff33;border-radius:3px;background:linear-gradient(160deg,#3a3440,#1d1a22)}
-#room .niche .fg{left:12%;bottom:0;width:76%;height:62%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 3px 2px #000c) drop-shadow(0 0 3px #0009)}
-#room .niche .fg.card{left:22%;width:56%;height:46%;object-fit:cover;border:1px solid #fff;border-radius:3px}
-#room .niche img:not([src]){visibility:hidden}
-.tag{display:block;margin:2px 1px 3px;padding:1px 2px;border-radius:2px;background:#000000b0;font:600 9px/1.4 system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#room .slot.empty{aspect-ratio:10/19}#rmbar:not([hidden])~#stage .slot.empty{outline:1px dashed #ffffffaa;outline-offset:-3px}
-#room .slot.on{outline:3px solid #ffd45a;background:#ffd45a44}
-@media(min-width:700px){.tag{font-size:12px}}
+.rmhead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px}.rmbtns{display:flex;gap:6px}
+#room button{min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid #ffffff55;background:#00000066;color:#fff;font-weight:700}#room button[aria-pressed=true]{background:var(--red)}
+#rmbar{margin:0 8px 8px;padding:8px 10px;border-radius:10px;background:#000e;font-size:14px}#rmbar[hidden]{display:none}
+#r3{display:block;width:100%;height:clamp(280px,88vw,70vh);touch-action:none;cursor:grab}
+#rmviews,.tvbar{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px 8px 0}#rmviews button{font-size:13px;font-weight:600}
+#tvmsg{text-align:center;font-size:13px;padding-top:6px}#tvmsg:empty{display:none}
+#tv{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
 nav button{flex:1 1 0;min-width:0;padding-left:0;padding-right:0}nav button>span{white-space:nowrap}
 .vsw{display:flex;gap:8px;margin:4px 0}.vsw button{flex:1;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-weight:700}.vsw button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .group h4{margin:12px 0 8px 6px;font-size:14px;padding:3px 0 3px 10px;border-left:4px solid var(--red)}
@@ -248,11 +219,15 @@ nav{gap:2px;padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom
 <div class="mut" id="backupmsg" role="status"></div>
 <div><strong>Cập nhật app</strong><div class="mut">Chọn file karrot-app.zip mới tải về (không cần giải nén). Dữ liệu được giữ nguyên.</div></div>
 <button type="button" id="updatebtn">⬆️ Nạp file cập nhật</button><input id="update" type="file" accept=".zip,application/zip" hidden><div class="mut" id="updatemsg" role="status"></div>
-<div class="mut">Bản độc lập 24</div>
+<div class="mut">Bản độc lập 25</div>
 <div class="mut" id="smsg" role="status"></div>
 </section>
 </div>
-<div id="room" hidden><div class="rmhead"><div><h2>Phòng trưng bày</h2><div class="mut" id="rmsum"></div></div><button type="button" id="rmedit" aria-pressed="false">✎ Sắp xếp</button></div><div id="rmbar" hidden><div id="rmhint" role="status"></div><div id="rmtools" hidden><button type="button" id="rmpic">Đổi ảnh mô hình (PNG tách nền)</button><button type="button" id="rmauto" hidden>Dùng ảnh thật</button></div><input id="rmfile" type="file" accept="image/*" hidden></div><div class="rmnav"><button type="button" id="rmprev">◀</button><strong id="rmwall" role="status"></strong><button type="button" id="rmnext">▶</button></div><div id="stage"><div class="ceil" aria-hidden="true"></div><button type="button" class="side l" id="rmleft" aria-label="Quay sang tường bên trái"></button><div id="wall"><div id="tvzone"><div id="neon"></div><div class="tv"><video id="tv" playsinline controls preload="metadata" hidden></video><button type="button" id="tvempty">＋ Thêm video lên TV</button></div><div class="tvbar"><button type="button" id="tvadd">＋ Video</button><button type="button" id="tvnext" hidden>⏭ Video kế</button><button type="button" id="tvdel" hidden>Gỡ video</button></div><div id="tvmsg" role="status"></div><input id="tvfile" type="file" accept="video/*" hidden></div><div id="cabs"></div></div><button type="button" class="side r" id="rmright" aria-label="Quay sang tường bên phải"></button><div class="floor" aria-hidden="true"></div></div></div>
+<div id="room" hidden><div class="rmhead"><div><h2>Phòng trưng bày</h2><div class="mut" id="rmsum"></div></div><div class="rmbtns"><button type="button" id="rmset" hidden></button><button type="button" id="rmedit" aria-pressed="false">✎ Sắp xếp</button></div></div>
+<div id="rmbar" hidden><div id="rmhint" role="status"></div></div>
+<canvas id="r3" role="img" aria-label="Phòng ngủ 3D với TV và các ngăn tủ mô hình"></canvas>
+<div id="rmviews" role="group" aria-label="Góc nhìn"><button type="button" data-v="all" aria-pressed="true">Toàn phòng</button><button type="button" data-v="tv">TV</button><button type="button" data-v="l">Kệ trái TV</button><button type="button" data-v="r">Kệ phải TV</button><button type="button" data-v="bot">Tủ dưới TV</button><button type="button" data-v="wl">Tường trái</button><button type="button" data-v="wr">Tường phải</button><button type="button" data-v="b">Tường sau 1</button><button type="button" data-v="b2">Tường sau 2</button></div>
+<div class="tvbar"><button type="button" id="tvadd">＋ Video lên TV</button><button type="button" id="tvplay" hidden>▶ Phát</button><button type="button" id="tvnext" hidden>⏭ Video kế</button><button type="button" id="tvdel" hidden>Gỡ video</button></div><div id="tvmsg" role="status"></div><input id="tvfile" type="file" accept="video/*" hidden><video id="tv" playsinline preload="auto" aria-hidden="true"></video></div>
 <div id="keys" hidden></div>
 </main>
 <nav><button type="button" id="t-home" aria-current="page"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.500V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/></svg></span><span>Trang chủ</span></button><button type="button" id="t-review"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.500 6 3.500-6 3.500z"/></svg></span><span>Review</span></button><button type="button" id="t-plan"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-4.500-7.800"/><path d="m8.500 12 2.500 2.500 5-5.500"/></svg><b id="badge" hidden></b></span><span>Dự án</span></button><button type="button" id="t-room"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="17" rx="1"/><path d="M4 8.500h16M4 14.500h16M12 3v17M6 20v1.500M18 20v1.500"/></svg></span><span>Phòng</span></button><button type="button" id="t-settings"><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2l1.500 3 3.300-.500.700 3.300 3 1.700-1.500 2.500 1.500 2.500-3 1.700-.700 3.300-3.300-.500L12 22l-1.500-3-3.300.500-.700-3.300-3-1.700L5 12 3.500 9.500l3-1.700.700-3.300 3.300.500z"/></svg></span><span>Cài đặt</span></button><button type="button" id="t-keys" hidden><span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="m11.500 11.500 8-8M16 7l3 3M13.500 9.500l2.500 2.500"/></svg></span><span>Cấp key</span></button></nav>
@@ -996,7 +971,7 @@ async function restore(file,note){const dec=new TextDecoder(),files=new Map();le
 $('restorebtn').onclick=()=>$('restore').click();
 $('restore').onchange=async()=>{const f=$('restore').files[0];$('restore').value='';if(!f)return;const note=t=>$('backupmsg').textContent=t;note('Đang đọc file ('+(f.size/1048576).toFixed(1)+' MB)…');
  try{const n=await restore(f,note);note('Đã nhập '+n+' mô hình. Đang mở lại app…');setTimeout(()=>location.reload(),1500)}catch(e){note('Chưa nhập được: '+(e?.message||'hãy thử lại.'))}};
-const VERSION=24;
+const VERSION=25;
 // ---- update the app from a downloaded zip, no computer needed ----
 const TYPES={html:'text/html; charset=utf-8',json:'application/json',webmanifest:'application/manifest+json',js:'text/javascript',png:'image/png',jpg:'image/jpeg',webp:'image/webp',woff:'font/woff',mp3:'audio/mpeg'};
 async function unzip(file){const buf=await file.arrayBuffer(),v=new DataView(buf),dec=new TextDecoder(),out=new Map();
@@ -1076,82 +1051,154 @@ function tab(p){if(p==='settings')previews();if(p===page&&!$(p).hidden){scrollTo
  $('add').hidden=p==='settings'||p==='keys'||p==='room';if(p==='room'){pickSlot=null;roomEdit=false;setTimeout(drawRoom)}else $('tv')?.pause();document.body.classList.toggle('inroom',p==='room');if(ADD[p])$('add').setAttribute('aria-label',ADD[p]);$('add').disabled=!(p==='home'?db&&!$('msg').textContent:ready[p]);scrollTo(0,0)}
 for(const s of ['home','room','review','plan','settings','keys'])$('t-'+s).onclick=()=>tab(s);
 $('add').onclick=()=>page==='review'?editReview():page==='plan'?editPlan():open();
-// ---- display room: cabinets of 4 shelves, 5 figures a shelf, each standing in front of its box ----
-const PER=5,FIRST=10,CAB=20;
-let wall=0,tvN=0,tvShown='';
-const WALLS=['Tường TV','Tường phải','Tường sau','Tường trái'];
-const wallStart=w=>w?FIRST+(w-1)*CAB:0;
-let roomEdit=false,pickSlot=null,roomBusy=false;
-const cuts=new Map();
-// a photo on a plain backdrop loses the backdrop; any other photo stands as a card
-function cutout(id,tol=70){const key=id+':'+tol;if(cuts.has(key))return cuts.get(key);const p=new Promise(ok=>{const im=new Image(),raw={src:BLOB+id,cut:false};
- im.onload=()=>{try{const k=Math.min(1,480/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k),c=el('canvas');c.width=w;c.height=h;
-   const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,w,h);const img=g.getImageData(0,0,w,h),d=img.data,edge=[];
-   for(let x=0;x<w;x++)edge.push(x,(h-1)*w+x);for(let y=1;y<h-1;y++)edge.push(y*w,y*w+w-1);
-   const clear=edge.filter(q=>d[q*4+3]<40).length>edge.length*.5;
-   if(!clear){const mid=n=>edge.map(q=>d[q*4+n]).sort((a,b)=>a-b)[edge.length>>1],bg=[mid(0),mid(1),mid(2)];
-    const near=(q,t)=>Math.abs(d[q*4]-bg[0])+Math.abs(d[q*4+1]-bg[1])+Math.abs(d[q*4+2]-bg[2])<t;
-    if(edge.filter(q=>near(q,60)).length<edge.length*(tol<70?.6:.8))return ok(raw);if(tol<70&&bg[0]+bg[1]+bg[2]<630)return ok(raw);
-    const seen=new Uint8Array(w*h),todo=edge.filter(q=>near(q,tol));todo.forEach(q=>seen[q]=1);
-    while(todo.length){const q=todo.pop(),x=q%w;d[q*4+3]=0;for(const n of [x?q-1:-1,x<w-1?q+1:-1,q-w,q+w])if(n>=0&&n<w*h&&!seen[n]&&near(n,tol)){seen[n]=1;todo.push(n)}}}
-   let x0=w,y0=h,x1=0,y1=0,n=0;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>40){n++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
-   if(n<w*h*.04)return ok(raw);
-   g.putImageData(img,0,0);const o=el('canvas');o.width=x1-x0+1;o.height=y1-y0+1;o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);
-   o.toBlob(b=>ok(b?{src:URL.createObjectURL(b),cut:true}:raw),'image/png')}catch{ok(raw)}};
- im.onerror=()=>ok(raw);im.src=raw.src});cuts.set(key,p);return p}
+// ---- display room: a bedroom in 3D, seen from any side; TV and cubby shelves on the walls ----
+let roomEdit=false,pickSlot=null,roomBusy=false,tvN=0,tvShown='',rm3=null,roomSet=0;
+const RH=4,CW=.5,CHT=.62,SETN=165;
+const WALL=[{name:'front',len:8,o:[-4,0,-2],r:[1,0,0]},{name:'right',len:4,o:[4,0,-2],r:[0,0,1]},{name:'back',len:8,o:[4,0,2],r:[-1,0,0]},{name:'left',len:4,o:[-4,0,2],r:[0,0,-1]}];
+const TV={u:2.685,v:1.5,w:2.63,h:1.48};
+// every place for a box: which wall, and its rectangle in metres (u to the right, v up)
+// front wall as in the picture: white cube unit below, black racks beside the TV, one long rack on top
+const LOW=[.16+CHT,.16],MID=[1.5+CHT,1.5],TOP=3.08;
+const PLACES=(()=>{const l=[];const row=(w,u,v,style)=>{for(let k=0;k<5;k++)l.push({w,u:u+k*CW,v,style})};
+ for(const v of LOW)for(const u of [.25,2.75,5.25])row(0,u,v,'cube');for(const v of MID)for(const u of [.12,5.38])row(0,u,v,'rack');for(const u of [.25,2.75,5.25])row(0,u,TOP,'rack');
+ for(const [w,u] of [[3,1.35],[1,.15],[2,.1],[2,5.4]]){for(const v of LOW)row(w,u,v,'cube');for(const v of MID)row(w,u,v,'rack');row(w,u,TOP,'rack')}return l})();
 // the saved order, holes included; new figures take the first free place
 function roomSlots(){const figs=items.filter(f=>!isSet(f)).sort((a,b)=>a.at-b.at),left=new Set(figs.map(f=>f.id));
  const slots=(cfg.room||[]).map(id=>left.delete(id)?id:null);
  for(const f of figs)if(left.has(f.id)){const free=slots.indexOf(null);free<0?slots.push(f.id):slots[free]=f.id}
  while(slots.length&&!slots[slots.length-1])slots.pop();return slots}
-function drawRoom(){const slots=roomSlots(),byId=new Map(items.map(f=>[f.id,f])),total=slots.filter(Boolean).length;
- const need=slots.length+(roomEdit?1:0),walls=Math.max(4,1+Math.ceil(Math.max(0,need-FIRST)/CAB));
- wall=(wall%walls+walls)%walls;
- $('rmsum').textContent=total+' mô hình';
- $('rmwall').textContent=(WALLS[wall]||'Tường '+(wall+1))+' · '+(wall+1)+'/'+walls;
+const pics3=new Map();
+// plain white margins are trimmed off (nothing is cut out), so boxes can all be drawn the same size
+function boxPic(id){let p=pics3.get(id);if(p)return p;p={};pics3.set(id,p);const im=new Image();
+ im.onload=()=>{p.c=im;p.x=0;p.y=0;p.w=im.naturalWidth;p.h=im.naturalHeight;
+  try{const k=Math.min(1,200/Math.max(p.w,p.h)),w=Math.max(1,Math.round(p.w*k)),h=Math.max(1,Math.round(p.h*k)),c=el('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});
+   g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);const d=g.getImageData(0,0,w,h).data;let x0=w,y0=h,x1=-1,y1=-1;
+   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const q=(y*w+x)*4;if(d[q]<236||d[q+1]<236||d[q+2]<236){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+   if(x1-x0>w*.25&&y1-y0>h*.25){p.x=x0/k;p.y=y0/k;p.w=Math.min(im.naturalWidth-p.x,(x1-x0+1)/k);p.h=Math.min(im.naturalHeight-p.y,(y1-y0+1)/k)}}catch{}
+  drawRoom()};
+ im.src=BLOB+id;return p}
+// ---- painting the walls (drawn in metres, v measured from the floor) ----
+function painter(wm,hm,pw,ph){const c=el('canvas');c.width=pw;c.height=ph;const g=c.getContext('2d'),sx=pw/wm,sy=ph/hm;
+ const R=(u,v,w,h,fill)=>{g.fillStyle=fill;g.fillRect(u*sx,(hm-v-h)*sy,w*sx,h*sy)};
+ const T=(text,u,v,size,color,maxw,glow)=>{g.save();g.font='700 '+size*sy+'px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle=color;
+  if(glow){g.shadowColor=glow;g.shadowBlur=.12*sy}let t=text;while(t.length>2&&g.measureText(t).width>maxw*sx)t=t.slice(0,-2)+'…';g.fillText(t,u*sx,(hm-v)*sy);if(glow)g.fillText(t,u*sx,(hm-v)*sy);g.restore()};
+ return {c,g,sx,sy,R,T,X:u=>u*sx,Y:v=>(hm-v)*sy}}
+function paintWall(i,slots,byId){const w=WALL[i],p=painter(w.len,RH,w.len>4?2048:1024,1024),{g,R,T,X,Y,sx,sy}=p;
+ const base=g.createLinearGradient(0,0,0,p.c.height);base.addColorStop(0,'#3b4a66');base.addColorStop(1,'#6d7f9e');g.fillStyle=base;g.fillRect(0,0,p.c.width,p.c.height);
+ for(let u=.2;u<w.len;u+=.4)R(u,.14,.012,RH-.24,'#ffffff12');
+ R(0,RH-.1,w.len,.1,'#f2ece0');R(0,0,w.len,.14,'#f2ece0');
+ if(w.name==='left'){R(.14,1.2,1.06,1.7,'#f5f1e8');const sky=g.createLinearGradient(0,Y(2.82),0,Y(1.28));sky.addColorStop(0,'#0c1636');sky.addColorStop(1,'#3c5a96');R(.22,1.28,.9,1.54,sky);
+  g.fillStyle='#ffeeb0';g.beginPath();g.arc(X(.88),Y(2.52),.11*sx,0,7);g.fill();R(.655,1.28,.03,1.54,'#f5f1e8');R(.22,2.03,.9,.03,'#f5f1e8');R(.04,.5,.2,2.55,'#9c2f3f');R(1.1,.5,.2,2.55,'#9c2f3f');R(.02,3.02,1.3,.06,'#c9a86a')}
+ if(w.name==='right'){R(2.85,0,1,2.6,'#e9e2d2');R(2.93,0,.84,2.52,'#9b6a3f');for(const v of [.2,1.35])R(3.05,v,.6,.95,'#0000001f');g.fillStyle='#d9b66a';g.beginPath();g.arc(X(3.02),Y(1.2),.05*sx,0,7);g.fill()}
+ if(w.name==='back'){R(2.75,.14,2.5,1.25,'#6b4428');R(2.85,.55,2.3,.74,'#80542f');for(const u of [3.05,4.1])R(u,1.7,.85,1.1,'#f3eee2'),R(u+.06,1.76,.73,.98,'#22324f'),T('★',u+.425,2.25,.45,'#f0c75e',.7)}
+ // the furniture: a frame behind each cubby, then the cubby itself
+ const mine=PLACES.map((s,n)=>[s,n]).filter(x=>x[0].w===i),start=roomSet*SETN;
+ for(const [s] of mine){if(s.style==='cube')R(s.u-.035,s.v-.04,CW+.07,CHT+.075,'#f4f0e7');else R(s.u-.02,s.v-.025,CW+.04,CHT+.04,'#111014')}
+ if(w.name==='front'){R(.1,1.405,7.8,.075,'#4a2c17');R(.1,2.995,7.8,.075,'#4a2c17')}
+ for(const [s,n] of mine){const cube=s.style==='cube',shade=g.createLinearGradient(0,Y(s.v+CHT),0,Y(s.v));
+  for(const [at,c] of cube?[[0,'#5b5348'],[.25,'#b9b0a1'],[1,'#d8d0c2']]:[[0,'#050507'],[.4,'#26232c'],[1,'#35313c']])shade.addColorStop(at,c);
+  R(s.u+.02,s.v+.01,CW-.04,CHT-.035,shade);if(!cube){R(s.u,s.v,CW,.012,'#77727f');R(s.u,s.v,.008,CHT,'#2c2a31')}
+  const at=start+n,f=byId.get(slots[at]),bx=s.u+.055,bv=s.v+.08,bw=CW-.11,bh=.5;
+  if(f){const id=ids(f,'stock')[0]||ids(f,'photo')[0],pic=id&&boxPic(id);R(bx+.018,bv-.008,bw,bh-.01,'#00000055');
+   if(pic?.c){const wide=bw*sx,high=bh*sy,want=wide/high,have=pic.w/pic.h;let {x,y,w:cw,h:ch}=pic;
+     // small differences in shape are stretched away; big ones are cropped from the middle
+     if(have>want*1.25){const nw=ch*want*1.25;x+=(cw-nw)/2;cw=nw}else if(have<want/1.25){const nh=cw/(want/1.25);y+=(ch-nh)/2;ch=nh}
+     g.drawImage(pic.c,x,y,cw,ch,X(bx),Y(bv+bh),wide,high)}
+   else{R(bx,bv,bw,bh,'#2c2833');T(f.name,bx+bw/2,bv+bh/2,.06,'#fff',bw-.03)}
+   R(s.u+.02,s.v+.01,CW-.04,.065,'#1c1a20');T(f.name,s.u+CW/2,s.v+.043,.05,'#fff',CW-.07)}
+  else if(roomEdit){g.strokeStyle=cube?'#00000077':'#ffffff66';g.lineWidth=3;g.setLineDash([10,8]);g.strokeRect(X(bx),Y(bv+bh),bw*sx,bh*sy);g.setLineDash([])}
+  if(pickSlot===at){g.strokeStyle='#ffc62b';g.lineWidth=.03*sx;g.strokeRect(X(s.u+.025),Y(s.v+CHT-.035),(CW-.05)*sx,(CHT-.05)*sy)}}
+ if(w.name==='front'){T(cfg.name||"Karrot's Figures Collection",4,3.82,.16,'#fff',4,'#ff2b44');R(TV.u-.07,TV.v-.07,TV.w+.14,TV.h+.14,'#0b0b0d')}
+ return p.c}
+function paintFloor(){const p=painter(8,4,1024,512),{g,R}=p;R(0,0,8,4,'#9a6b41');
+ for(let v=0;v<4;v+=.25){R(0,v,8,.012,'#00000055');for(let u=(v*13)%1.6;u<8;u+=1.6)R(u,v,.012,.25,'#00000055');for(let u=(v*7)%.9;u<8;u+=.9)R(u,v+.06,.5,.02,'#ffffff12')}
+ R(2.4,.8,3.2,2,'#7d2633');R(2.52,.92,2.96,1.76,'#e8ddc6');R(2.64,1.04,2.72,1.52,'#8f2f3d');return p.c}
+function paintPlain(fill,draw){const p=painter(1,1,256,256);p.R(0,0,1,1,fill);if(draw)draw(p);return p.c}
+function paintScreen(){const p=painter(TV.w,TV.h,1024,512);const s=p.g.createLinearGradient(0,0,1024,512);s.addColorStop(0,'#1d2a47');s.addColorStop(1,'#04060b');p.R(0,0,TV.w,TV.h,s);
+ p.T(tvList().length?'▶':'＋',TV.w/2,TV.h*.6,.42,'#cfe0ff',1);p.T(tvList().length?'Chạm để phát':'Thêm video lên TV',TV.w/2,TV.h*.25,.15,'#cfe0ff',TV.w-.2);return p.c}
+// ---- the 3D itself: flat panels in WebGL ----
+function makeRoom(){const cv=$('r3'),gl=cv.getContext('webgl',{antialias:true});if(!gl)return null;
+ const sh=(t,src)=>{const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);return s};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec3 p;attribute vec2 t;uniform mat4 m;varying vec2 v;void main(){v=t;gl_Position=m*vec4(p,1.);}'));
+ gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec2 v;uniform sampler2D s;uniform float k;void main(){vec4 c=texture2D(s,v);gl_FragColor=vec4(c.rgb*k,1.);}'));
+ gl.linkProgram(pr);gl.useProgram(pr);gl.enable(gl.DEPTH_TEST);
+ const ap=gl.getAttribLocation(pr,'p'),at=gl.getAttribLocation(pr,'t'),um=gl.getUniformLocation(pr,'m'),uk=gl.getUniformLocation(pr,'k');
+ gl.enableVertexAttribArray(ap);gl.enableVertexAttribArray(at);
+ const texture=(img,old)=>{const t=old||gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+  const pot=n=>n&&(n&(n-1))===0,mip=pot(img.width)&&pot(img.height);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,mip?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);if(mip)gl.generateMipmap(gl.TEXTURE_2D);return t};
+ // a panel from its bottom-left corner and two edges; side = only seen from the face it shows
+ const panel=(o,r,u,tex,k,side)=>{const a=o,b=o.map((x,i)=>x+r[i]),c=b.map((x,i)=>x+u[i]),d=o.map((x,i)=>x+u[i]);
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([...a,0,1,...b,1,1,...c,1,0,...a,0,1,...c,1,0,...d,0,0]),gl.STATIC_DRAW);
+  const n=[r[1]*u[2]-r[2]*u[1],r[2]*u[0]-r[0]*u[2],r[0]*u[1]-r[1]*u[0]];return {buf,tex,k,n,o,side}};
+ const panels=[],walls=WALL.map(w=>{const q=panel(w.o,w.r.map(x=>x*w.len),[0,RH,0],null,1,true);panels.push(q);return q});
+ panels.push(panel([-4,0,2],[8,0,0],[0,0,-4],texture(paintFloor()),1,false));
+ panels.push(panel([-4,RH,-2],[8,0,0],[0,0,4],texture(paintPlain('#d9d2c4',p=>{for(const u of [.2,.5,.8])for(const v of [.3,.7])p.R(u-.02,v-.035,.04,.07,'#fffbe8')})),1,true));
+ // the bed against the back wall, and two bedside tables with lamps
+ const solid=(x,y,z,w,h,d,col,top)=>{const s=texture(paintPlain(col)),t=top?texture(top):s;
+  panels.push(panel([x,y,z+d],[w,0,0],[0,h,0],s,.8),panel([x+w,y,z],[-w,0,0],[0,h,0],s,.65),panel([x,y,z],[0,0,d],[0,h,0],s,.72),panel([x+w,y,z+d],[0,0,-d],[0,h,0],s,.72),panel([x,y+h,z+d],[w,0,0],[0,0,-d],t,1))};
+ solid(-1.15,0,.35,2.3,.3,1.6,'#6b4428');
+ solid(-1.1,.3,.35,2.2,.18,1.55,'#e9e4da',paintPlain('#8f2f3d',p=>{p.R(0,0,1,.28,'#f4f0e8');p.R(.08,.03,.36,.2,'#fff');p.R(.56,.03,.36,.2,'#fff');p.R(0,.28,1,.06,'#e8ddc6')}));
+ for(const x of [-1.85,1.35]){solid(x,0,1.5,.5,.45,.42,'#8a5a34');solid(x+.21,.45,1.67,.08,.18,.08,'#b9975a');solid(x+.12,.63,1.58,.26,.22,.26,'#ffe6a6')}
+ const screen=panel([-4+TV.u,TV.v,-1.985],[TV.w,0,0],[0,TV.h,0],texture(paintScreen()),1,true);panels.push(screen);
+ const video=$('tv');let videoTex=null;
+ // camera: looks at a point from a distance, turned by yaw
+ const OVER={t:[0,1.8,0],yaw:0,d:8,p:.085},cam=JSON.parse(JSON.stringify(OVER));let aim=null,asked=false,size=[1,1];
+ const TH=.505;
+ const eye=()=>[cam.t[0]+cam.d*Math.sin(cam.yaw)*Math.cos(cam.p),cam.t[1]+cam.d*Math.sin(cam.p),cam.t[2]+cam.d*Math.cos(cam.yaw)*Math.cos(cam.p)];
+ const basis=()=>{const e=eye(),f=cam.t.map((x,i)=>x-e[i]),n=Math.hypot(...f);f.forEach((x,i)=>f[i]=x/n);const r=[-f[2],0,f[0]],m=Math.hypot(...r);r.forEach((x,i)=>r[i]=x/m);
+  const u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];return {e,f,r,u}};
+ const matrix=()=>{const {e,f,r,u}=basis(),dot=a=>a[0]*e[0]+a[1]*e[1]+a[2]*e[2],sx=1/TH,sy=size[0]/size[1]/TH,n=.05,z=60,A=(z+n)/(z-n),B=-2*z*n/(z-n);
+  return new Float32Array([r[0]*sx,u[0]*sy,f[0]*A,f[0], r[1]*sx,u[1]*sy,f[1]*A,f[1], r[2]*sx,u[2]*sy,f[2]*A,f[2], -dot(r)*sx,-dot(u)*sy,-dot(f)*A+B,-dot(f)])};
+ const facing=(q,e)=>q.n[0]*(e[0]-q.o[0])+q.n[1]*(e[1]-q.o[1])+q.n[2]*(e[2]-q.o[2])>0;
+ function frame(){asked=false;if($('room').hidden)return;
+  if(aim){let far=0;for(const k of ['yaw','d','p']){const gap=aim[k]-cam[k];cam[k]+=gap*.2;far+=Math.abs(gap)}aim.t.forEach((x,i)=>{const gap=x-cam.t[i];cam.t[i]+=gap*.2;far+=Math.abs(gap)});if(far<.01){Object.assign(cam,JSON.parse(JSON.stringify(aim)));aim=null}}
+  const w=cv.clientWidth,h=cv.clientHeight,dpr=Math.min(2,devicePixelRatio||1);
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  size=[w||1,h||1];gl.viewport(0,0,cv.width,cv.height);gl.clearColor(.06,.05,.08,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  if(!video.paused&&video.readyState>=2){try{gl.bindTexture(gl.TEXTURE_2D,videoTex||(videoTex=gl.createTexture()));gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,video);
+     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR)}catch{}}
+  const m=matrix(),e=eye();gl.uniformMatrix4fv(um,false,m);
+  for(const q of panels){if(!q.tex||q.side&&!facing(q,e))continue;gl.bindBuffer(gl.ARRAY_BUFFER,q.buf);gl.vertexAttribPointer(ap,3,gl.FLOAT,false,20,0);gl.vertexAttribPointer(at,2,gl.FLOAT,false,20,12);
+   gl.bindTexture(gl.TEXTURE_2D,q===screen&&videoTex&&video.currentTime>0?videoTex:q.tex);gl.uniform1f(uk,q.k);gl.drawArrays(gl.TRIANGLES,0,6)}
+  if(aim||!video.paused)redraw()}
+ function redraw(){if(!asked){asked=true;requestAnimationFrame(frame)}}
+ // which wall (and where on it) is under a finger
+ function hit(x,y){const b=cv.getBoundingClientRect(),nx=(x-b.left)/b.width*2-1,ny=1-(y-b.top)/b.height*2,{e,f,r,u}=basis(),ax=b.width/b.height;
+  const dir=[0,1,2].map(i=>f[i]+r[i]*nx*TH+u[i]*ny*TH/ax);let best=null;
+  WALL.forEach((w,i)=>{const q=walls[i];if(!facing(q,e))return;const den=q.n[0]*dir[0]+q.n[1]*dir[1]+q.n[2]*dir[2];if(den>=0)return;
+   const t=(q.n[0]*(w.o[0]-e[0])+q.n[1]*(w.o[1]-e[1])+q.n[2]*(w.o[2]-e[2]))/den;if(t<=0||best&&t>=best.t)return;
+   const p=[0,1,2].map(k=>e[k]+dir[k]*t),uu=(p[0]-w.o[0])*w.r[0]+(p[2]-w.o[2])*w.r[2];if(uu<0||uu>w.len||p[1]<0||p[1]>RH)return;best={t,w:i,u:uu,v:p[1]}});
+  return best}
+ return {cam,OVER,redraw,hit,fly:v=>{aim=JSON.parse(JSON.stringify(v));const tau=Math.PI*2;aim.yaw+=Math.round((cam.yaw-aim.yaw)/tau)*tau;redraw()},stop:()=>{aim=null},
+  paint:(i,c)=>{walls[i].tex=texture(c,walls[i].tex);redraw()},screen:()=>{screen.tex=texture(paintScreen(),screen.tex);videoTex=null;redraw()}}}
+// close-up views: a point on a wall and how far to stand from it
+const VIEWS={all:null,tv:{t:[0,2.2,-2],yaw:0,d:3.4,p:.03},l:{t:[-2.65,1.95,-2],yaw:0,d:3.5,p:.03},r:{t:[2.65,1.95,-2],yaw:0,d:3.5,p:.03},bot:{t:[0,.9,-2],yaw:0,d:3.4,p:.08},
+ wl:{t:[-4,1.95,-.6],yaw:Math.PI/2,d:3.5,p:.03},wr:{t:[4,1.95,-.6],yaw:-Math.PI/2,d:3.5,p:.03},b:{t:[2.65,1.95,2],yaw:Math.PI,d:3.5,p:.03},b2:{t:[-2.65,1.95,2],yaw:Math.PI,d:3.5,p:.03}};
+let roomView='all';
+function goView(k){roomView=k;for(const b of $('rmviews').children)b.setAttribute('aria-pressed',b.dataset.v===k);rm3?.fly(VIEWS[k]||rm3.OVER)}
+let painting=0;
+function drawRoom(){if($('room').hidden||painting)return;painting=requestAnimationFrame(()=>{painting=0;
+ if(!rm3){rm3=makeRoom();if(!rm3){$('rmsum').textContent='Máy này không hiển thị được phòng 3D.';return}}
+ const slots=roomSlots(),byId=new Map(items.map(f=>[f.id,f])),total=slots.filter(Boolean).length,sets=Math.max(1,Math.ceil(slots.length/SETN));
+ roomSet%=sets;
+ $('rmsum').textContent=total+' mô hình';$('rmset').hidden=sets<2;$('rmset').textContent='Phòng '+(roomSet+1)+'/'+sets;
  $('rmedit').textContent=roomEdit?'✓ Xong':'✎ Sắp xếp';$('rmedit').setAttribute('aria-pressed',roomEdit);$('rmbar').hidden=!roomEdit;
  const chosen=pickSlot!==null?byId.get(slots[pickSlot]):null;
- $('rmhint').textContent=chosen?'Đã chọn '+chosen.name+'. Chạm ô muốn chuyển tới, có thể quay sang tường khác.':'Chạm một mô hình, rồi chạm ô khác để đổi chỗ.';
- $('rmtools').hidden=!chosen;$('rmauto').hidden=!chosen?.stand;
- $('tvzone').hidden=wall!==0;$('neon').textContent=cfg.name||"Karrot's Figures Collection";drawTv();
- const start=wallStart(wall),size=wall?CAB:FIRST,cab=el('section','cab '+(wall?['wood','white','black'][(wall-1)%3]:'cube'));
- for(let r=0;r<size/PER;r++){const shelf=el('div','shelf');
-   for(let k=0;k<PER;k++){const n=start+r*PER+k,f=byId.get(slots[n]),b=el('button','slot');b.type='button';b.dataset.n=n;
-    if(f){const pic=el('div','niche'),box=ids(f,'stock')[0],real=ids(f,'photo')[0];
-     if(box){const i=el('img','bx');i.alt='';i.decoding='async';pic.append(i);cutout(box,52).then(x=>{i.classList.toggle('cut',x.cut);i.src=x.src})}else pic.append(el('span','bx none'));
-     if(f.stand||real){const i=el('img','fg');i.alt='';i.decoding='async';pic.append(i);
-      if(f.stand){i.src=BLOB+f.stand}else cutout(real).then(x=>{i.classList.toggle('card',!x.cut);i.src=x.src})}
-     b.append(pic,el('span','tag',f.name));b.setAttribute('aria-label',f.name)}
-    else{b.classList.add('empty');b.setAttribute('aria-label','Ô trống '+(n+1));if(!roomEdit)b.disabled=true}
-    if(pickSlot===n)b.classList.add('on');
-    b.onclick=()=>roomTap(n,f);shelf.append(b)}
-   cab.append(shelf)}
- $('cabs').replaceChildren(cab)}
-// turning round the room, by the arrows, the side walls or a swipe
-function turn(d){const v=$('tv');v.pause();wall+=d;drawRoom();
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('wall').animate([{transform:'perspective(900px) translateX('+d*45+'%) rotateY('+-d*40+'deg)',opacity:.15},{transform:'none',opacity:1}],{duration:380,easing:'ease-out'})}
-$('rmprev').onclick=$('rmleft').onclick=()=>turn(-1);$('rmnext').onclick=$('rmright').onclick=()=>turn(1);
-{let x=null,y=0,moved=0;const st=$('stage');
- st.addEventListener('pointerdown',e=>{x=e.target.closest('video')?null:e.clientX;y=e.clientY});
- st.addEventListener('pointerup',e=>{if(x===null)return;const dx=e.clientX-x;x=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(e.clientY-y)*1.5){moved=Date.now();turn(dx<0?1:-1)}});
- st.addEventListener('click',e=>{if(Date.now()-moved<400){e.stopPropagation();e.preventDefault()}},true)}
-// the television: videos kept on this device
-const tvList=()=>cfg.tv||[];
-function drawTv(){const l=tvList(),v=$('tv');tvN=l.length?tvN%l.length:0;const id=l[tvN]||'';
- if(id!==tvShown){tvShown=id;if(id)v.src=BLOB+id;else{v.removeAttribute('src');v.load()}}
- v.hidden=!id;$('tvempty').hidden=!!id;$('tvdel').hidden=!id;$('tvnext').hidden=l.length<2}
-const tvNext=()=>{tvN++;drawTv();$('tv').play().catch(()=>{})};
-$('tvnext').onclick=tvNext;$('tv').onended=()=>{if(tvList().length>1)tvNext()};
-$('tv').onplay=()=>stopIntro();
-$('tvadd').onclick=$('tvempty').onclick=()=>$('tvfile').click();
-$('tvfile').onchange=async()=>{const file=$('tvfile').files[0];$('tvfile').value='';if(!file)return;$('tvmsg').textContent='Đang lưu video…';$('tvadd').disabled=true;
- try{const id=(await assets.upload(file)).id,l=[...tvList(),id];await saveCfg({tv:l});tvN=l.length-1;$('tvmsg').textContent='';drawTv()}
- catch(e){$('tvmsg').textContent=e?.code==='unsupported_type'?'Chưa hỗ trợ định dạng này, hãy chọn video MP4.':'Chưa lưu được video, hãy thử file nhỏ hơn.'}
- $('tvadd').disabled=false};
-$('tvdel').onclick=async()=>{const b=$('tvdel'),id=tvList()[tvN];if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Bấm lần nữa để gỡ';setTimeout(()=>{delete b.dataset.sure;b.textContent='Gỡ video'},4000);return}
- delete b.dataset.sure;b.textContent='Gỡ video';$('tv').pause();try{await saveCfg({tv:tvList().filter(x=>x!==id)});assets.delete(id).catch(()=>{});drawTv()}catch{$('tvmsg').textContent='Chưa gỡ được, hãy thử lại.'}};
-async function roomTap(n,f){if(!roomEdit){if(f)show(f);return}
- if(roomBusy)return;
+ $('rmhint').textContent=chosen?'Đã chọn '+chosen.name+'. Chạm ô muốn chuyển tới.':'Chọn một góc nhìn gần, chạm một hộp, rồi chạm ô khác để đổi chỗ.';
+ for(let i=0;i<4;i++)rm3.paint(i,paintWall(i,slots,byId));
+ drawTv()})}
+function roomTap(x,y){const h=rm3?.hit(x,y);if(!h)return;
+ const far=rm3.cam.d>5;
+ if(h.w===0&&h.u>TV.u&&h.u<TV.u+TV.w&&h.v>TV.v&&h.v<TV.v+TV.h){if(far)return goView('tv');return tvToggle()}
+ // from far away a tap walks up to that part of the room
+ if(far)return goView(h.w===0?(h.u<2.5?'l':h.u>5.5?'r':h.v<1.4?'bot':'tv'):h.w===3?'wl':h.w===1?'wr':h.u<4?'b':'b2');
+ const n=PLACES.findIndex(s=>s.w===h.w&&h.u>=s.u&&h.u<s.u+CW&&h.v>=s.v&&h.v<s.v+CHT);if(n<0)return;
+ const at=roomSet*SETN+n,f=items.find(f=>f.id===roomSlots()[at]);
+ if(!roomEdit){if(f)show(f);return}
+ swapSlot(at,f)}
+async function swapSlot(n,f){if(roomBusy)return;
  if(pickSlot===null){if(f){pickSlot=n;drawRoom()}return}
  if(pickSlot===n){pickSlot=null;drawRoom();return}
  const slots=roomSlots();while(slots.length<=Math.max(n,pickSlot))slots.push(null);
@@ -1159,14 +1206,40 @@ async function roomTap(n,f){if(!roomEdit){if(f)show(f);return}
  pickSlot=null;roomBusy=true;
  try{await saveCfg({room:slots})}catch{$('rmhint').textContent='Chưa lưu được, hãy thử lại.';roomBusy=false;return}
  roomBusy=false;drawRoom()}
+// one finger turns the room (or slides along a wall when close), two fingers zoom, a tap picks
+{const cv=$('r3'),down=new Map();let start=null,moved=false,pinch=0;
+ cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch{}down.set(e.pointerId,[e.clientX,e.clientY]);rm3?.stop();
+  if(down.size===1){start=[e.clientX,e.clientY];moved=false}else{moved=true;const [a,b]=[...down.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+ cv.addEventListener('pointermove',e=>{const was=down.get(e.pointerId);if(!was||!rm3)return;down.set(e.pointerId,[e.clientX,e.clientY]);const cam=rm3.cam;
+  if(down.size>1){const [a,b]=[...down.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch&&d)cam.d=Math.min(11,Math.max(1.6,cam.d*pinch/d));pinch=d;rm3.redraw();return}
+  if(start&&Math.hypot(e.clientX-start[0],e.clientY-start[1])>8)moved=true;if(!moved)return;
+  const dx=e.clientX-was[0],dy=e.clientY-was[1];
+  if(cam.d>5){cam.yaw-=dx*.008;cam.p=Math.min(.45,Math.max(-.05,cam.p+dy*.003))}
+  else{const k=cam.d/cv.clientWidth,r=[Math.cos(cam.yaw),0,-Math.sin(cam.yaw)];cam.t[0]=Math.min(4,Math.max(-4,cam.t[0]-r[0]*dx*k));cam.t[2]=Math.min(2,Math.max(-2,cam.t[2]-r[2]*dx*k));cam.t[1]=Math.min(3,Math.max(.6,cam.t[1]+dy*k))}
+  rm3.redraw()});
+ const up=e=>{if(!down.delete(e.pointerId))return;if(e.type==='pointerup'&&!moved&&!down.size)roomTap(e.clientX,e.clientY)};
+ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ addEventListener('resize',()=>rm3?.redraw())}
+$('rmviews').onclick=e=>{const k=e.target.dataset.v;if(k)goView(k)};
+$('rmset').onclick=()=>{roomSet++;pickSlot=null;drawRoom()};
 $('rmedit').onclick=()=>{roomEdit=!roomEdit;pickSlot=null;drawRoom()};
-const roomFig=()=>items.find(f=>f.id===roomSlots()[pickSlot]);
-async function setStand(f,stand){const next={...f};if(stand)next.stand=stand;else delete next.stand;delete next.id;
- await db.doc('figures/'+f.id).set(next);if(f.stand&&assets)assets.delete(f.stand).catch(()=>{});f.stand=stand;if(!stand)delete f.stand;pickSlot=null;drawRoom()}
-$('rmpic').onclick=()=>$('rmfile').click();
-$('rmfile').onchange=async()=>{const file=$('rmfile').files[0],f=roomFig();$('rmfile').value='';if(!file||!f)return;$('rmhint').textContent='Đang lưu ảnh…';
- try{const data=file.type==='image/png'&&file.size<4e6?file:await shrink(file);await setStand(f,(await assets.upload(data)).id)}catch{$('rmhint').textContent='Chưa lưu được ảnh, hãy thử ảnh khác.'}};
-$('rmauto').onclick=()=>{const f=roomFig();if(f)setStand(f,null).catch(()=>$('rmhint').textContent='Chưa lưu được, hãy thử lại.')};
+// the television: videos kept on this device, shown on the screen in the room
+const tvList=()=>cfg.tv||[];
+function drawTv(){const l=tvList(),v=$('tv');tvN=l.length?tvN%l.length:0;const id=l[tvN]||'';
+ if(id!==tvShown){tvShown=id;if(id)v.src=BLOB+id;else{v.removeAttribute('src');v.load()}rm3?.screen()}
+ $('tvplay').hidden=$('tvdel').hidden=!id;$('tvnext').hidden=l.length<2}
+function tvToggle(){const v=$('tv');if(!tvList().length)return $('tvfile').click();if(v.paused)v.play().catch(()=>{$('tvmsg').textContent='Không phát được video này.'});else v.pause()}
+const tvNext=()=>{tvN++;drawTv();$('tv').play().catch(()=>{})};
+$('tvplay').onclick=tvToggle;$('tvnext').onclick=tvNext;$('tv').onended=()=>{if(tvList().length>1)tvNext()};
+$('tv').onplay=()=>{stopIntro();$('tvplay').textContent='⏸ Dừng';rm3?.redraw()};
+$('tv').onpause=()=>{$('tvplay').textContent='▶ Phát';rm3?.redraw()};
+$('tvadd').onclick=()=>$('tvfile').click();
+$('tvfile').onchange=async()=>{const file=$('tvfile').files[0];$('tvfile').value='';if(!file)return;$('tvmsg').textContent='Đang lưu video…';$('tvadd').disabled=true;
+ try{const id=(await assets.upload(file)).id,l=[...tvList(),id];await saveCfg({tv:l});tvN=l.length-1;$('tvmsg').textContent='';drawTv();rm3?.screen();goView('tv')}
+ catch(e){$('tvmsg').textContent=e?.code==='unsupported_type'?'Chưa hỗ trợ định dạng này, hãy chọn video MP4.':'Chưa lưu được video, hãy thử file nhỏ hơn.'}
+ $('tvadd').disabled=false};
+$('tvdel').onclick=async()=>{const b=$('tvdel'),id=tvList()[tvN];if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Bấm lần nữa để gỡ';setTimeout(()=>{delete b.dataset.sure;b.textContent='Gỡ video'},4000);return}
+ delete b.dataset.sure;b.textContent='Gỡ video';$('tv').pause();try{await saveCfg({tv:tvList().filter(x=>x!==id)});assets.delete(id).catch(()=>{});drawTv()}catch{$('tvmsg').textContent='Chưa gỡ được, hãy thử lại.'}};
 function card(name,sub,img,act,href){
  const w=el('div','item'),c=el(href?'a':'button','fig'),p=el('div','ph'),t=el('div');
  if(img){const i=el('img');i.decoding='async';i.src=BLOB+img;i.alt=name;p.append(i)}else p.textContent='Chưa có ảnh';
