@@ -122,6 +122,7 @@ main>header{text-shadow:0 1px 3px #000,0 0 8px #000b;background:var(--head,var(-
 #stage{flex:1;width:100%;min-height:0;touch-action:none}#stage canvas{display:block}.r3d{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
 button,a,select,input,label,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button,.btn,a.fig{transition:transform .12s ease,opacity .12s ease}button:active:not(:disabled),.btn:active,a.fig:active{transform:scale(.97)}
+.vsw{display:flex;gap:8px;margin:4px 0}.vsw button{flex:1;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-weight:700}.vsw button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .group h4{margin:12px 0 8px 6px;font-size:14px;padding:3px 0 3px 10px;border-left:4px solid var(--red)}
 .group h3{margin:14px 0 8px;font-size:15px;padding-left:10px;border-left:4px solid var(--red)}
 #view article{max-width:900px;min-height:0;grid-template-columns:280px minmax(0,1fr);font-size:14px}#vname{font-size:26px}#vhead{padding:14px}#vface{margin:-14px -14px 12px}#vbody{padding:12px 14px}#vpics h3,#vhead h3{font-size:14px}#view .gal,#vpics .gal{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}
@@ -207,7 +208,7 @@ nav{gap:2px;padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom
 <div class="mut" id="backupmsg" role="status"></div>
 <div><strong>Cập nhật app</strong><div class="mut">Chọn file karrot-app.zip mới tải về (không cần giải nén). Dữ liệu được giữ nguyên.</div></div>
 <button type="button" id="updatebtn">⬆️ Nạp file cập nhật</button><input id="update" type="file" accept=".zip,application/zip" hidden><div class="mut" id="updatemsg" role="status"></div>
-<div class="mut">Bản độc lập 21</div>
+<div class="mut">Bản độc lập 22</div>
 <div class="mut" id="smsg" role="status"></div>
 </section>
 </div>
@@ -410,6 +411,12 @@ function render(){
  opts($('ds'),uniq(items.map(f=>f.series)));
  grid();
 }
+// two ways to look at the home page, remembered on this device
+let overview=false;try{overview=localStorage.getItem('homeView')==='all'}catch{}
+function viewSwitch(){const w=el('div','vsw');w.setAttribute('role','group');w.setAttribute('aria-label','Dạng xem');
+ for(const [all,text] of [[false,'Theo series'],[true,'Tổng thể']]){const b=el('button','',text);b.type='button';b.setAttribute('aria-pressed',overview===all);
+  b.onclick=()=>{overview=all;try{localStorage.setItem('homeView',all?'all':'series')}catch{};grid()};w.append(b)}
+ return w}
 function grid(){
  const q=$('q').value.trim().toLowerCase(),s=$('fs').value,m=$('sort').value;
  const l=items.filter(f=>(!s||gk(f)===s)&&(f.name+' '+(f.full||'')).toLowerCase().includes(q));
@@ -428,13 +435,18 @@ function grid(){
   // by series: Elite Series and Best of Pay-Per-View (with their sub-series) first, then the rest
   const byText=(a,b)=>a.localeCompare(b,'vi',{numeric:true}),rank=k=>k===ELITE?0:k===PPV?1:k?2:3;
   const head=(t,name,g)=>sec.append(el(t,'',name+' ('+g.length+')'));
+  if(overview){
+   for(const [name,g] of [['Dòng còn lại',figures.filter(f=>!SPECIAL.includes(f.line))],...SPECIAL.map(k=>[k,figures.filter(f=>f.line===k)])])if(g.length){head('h3',name,g);sec.append(boxOf(g))}
+  }else{
   const plain=figures.filter(f=>!SPECIAL.includes(f.line));
   for(const k of [...new Set(plain.map(gk))].sort((a,b)=>rank(a)-rank(b)||byText(a,b))){const g=plain.filter(f=>gk(f)===k);head('h3',k||'Chưa có series',g);
    if(!isFolder(k)){sec.append(boxOf(g));continue}
    for(const x of [...new Set(g.map(sub))].sort(byText)){const h=g.filter(f=>sub(f)===x);head('h4',x||'Khác',h);sec.append(boxOf(h))}}
   for(const k of SPECIAL){const g=figures.filter(f=>f.line===k);if(g.length){head('h3',k,g);sec.append(boxOf(g))}}
+  }
   out.push(sec)}
  if(sets.length){const sec=el('section','group');sec.append(el('h2','','Playset ('+sets.length+')'),boxOf(sets));out.push(sec)}
+ if(figures.length)out.unshift(viewSwitch());
  $('grid').replaceChildren(...out);
  if(!l.length&&db)$('grid').append(el('p','mut',items.length?'Không tìm thấy mô hình phù hợp.':'Tủ đang trống. Bấm “+” để bắt đầu.'));
 }
@@ -943,7 +955,7 @@ async function restore(file,note){const dec=new TextDecoder(),files=new Map();le
 $('restorebtn').onclick=()=>$('restore').click();
 $('restore').onchange=async()=>{const f=$('restore').files[0];$('restore').value='';if(!f)return;const note=t=>$('backupmsg').textContent=t;note('Đang đọc file ('+(f.size/1048576).toFixed(1)+' MB)…');
  try{const n=await restore(f,note);note('Đã nhập '+n+' mô hình. Đang mở lại app…');setTimeout(()=>location.reload(),1500)}catch(e){note('Chưa nhập được: '+(e?.message||'hãy thử lại.'))}};
-const VERSION=21;
+const VERSION=22;
 // ---- update the app from a downloaded zip, no computer needed ----
 const TYPES={html:'text/html; charset=utf-8',json:'application/json',webmanifest:'application/manifest+json',js:'text/javascript',png:'image/png',jpg:'image/jpeg',webp:'image/webp',woff:'font/woff',mp3:'audio/mpeg'};
 async function unzip(file){const buf=await file.arrayBuffer(),v=new DataView(buf),dec=new TextDecoder(),out=new Map();
