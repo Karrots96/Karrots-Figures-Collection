@@ -132,6 +132,14 @@ body.inroom header{display:none}
 #tvlist{display:flex;flex-direction:column;gap:6px;margin-top:6px}.tvrow{display:flex;align-items:center;gap:10px}.tvrow img,.tvrow video{width:72px;height:44px;object-fit:cover;border-radius:6px;background:#000}.tvrow span{flex:1}.set .tvrow button{width:auto;flex:none;margin:0;padding:8px 16px}
 #rmviews,.tvbar{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px 8px 0}#rmviews button{font-size:13px;font-weight:600}
 #tvmsg{text-align:center;font-size:13px;padding-top:6px}#tvmsg:empty{display:none}
+/* the room fills the screen, only the bottom toolbar stays */
+body.inroom #room{position:fixed;left:0;right:0;top:0;bottom:var(--navh,64px);z-index:2;margin:0;padding:0;border-radius:0}
+body.inroom #r3{height:100%}
+body.inroom .rmhead{position:absolute;z-index:1;top:calc(env(safe-area-inset-top) + 8px);left:10px;right:10px;padding:0;justify-content:flex-end;pointer-events:none}
+body.inroom .rmhead>div:first-child,body.inroom #rmviews,body.inroom .tvbar,body.inroom #tvmsg{display:none}
+body.inroom .rmbtns{pointer-events:auto}
+body.inroom #rmbar{position:absolute;z-index:1;left:8px;right:8px;bottom:8px;margin:0}
+#room #rmx{min-width:44px;min-height:44px;font-size:20px;background:var(--red)}#room #rmx[hidden]{display:none}
 #tv{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
 nav button{flex:1 1 0;min-width:0;padding-left:0;padding-right:0}nav button>span{white-space:nowrap}
 .vsw{display:flex;gap:8px;margin:4px 0}.vsw button{flex:1;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-weight:700}.vsw button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
@@ -223,11 +231,11 @@ nav{gap:2px;padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom
 <div class="mut" id="backupmsg" role="status"></div>
 <div><strong>Cập nhật app</strong><div class="mut">Chọn file karrot-app.zip mới tải về (không cần giải nén). Dữ liệu được giữ nguyên.</div></div>
 <button type="button" id="updatebtn">⬆️ Nạp file cập nhật</button><input id="update" type="file" accept=".zip,application/zip" hidden><div class="mut" id="updatemsg" role="status"></div>
-<div class="mut">Bản độc lập 28</div>
+<div class="mut">Bản độc lập 29</div>
 <div class="mut" id="smsg" role="status"></div>
 </section>
 </div>
-<div id="room" hidden><div class="rmhead"><div><h2>Phòng trưng bày</h2><div class="mut" id="rmsum"></div></div><div class="rmbtns"><button type="button" id="rmset" hidden></button><button type="button" id="rmedit" aria-pressed="false">✎ Sắp xếp</button></div></div>
+<div id="room" hidden><div class="rmhead"><div><h2>Phòng trưng bày</h2><div class="mut" id="rmsum"></div></div><div class="rmbtns"><button type="button" id="rmset" hidden></button><button type="button" id="rmedit" aria-pressed="false">✎ Sắp xếp</button><button type="button" id="rmx" aria-label="Trở lại phòng" hidden>✕</button></div></div>
 <div id="rmbar" hidden><div id="rmhint" role="status"></div></div>
 <canvas id="r3" role="img" aria-label="Phòng ngủ 3D với TV và các ngăn tủ mô hình"></canvas>
 <div id="rmviews" role="group" aria-label="Góc nhìn"><button type="button" data-v="all" aria-pressed="true">Toàn phòng</button><button type="button" data-v="tv">TV</button><button type="button" data-v="pc">Góc máy tính</button><button type="button" data-v="l">Kệ trái TV</button><button type="button" data-v="r">Kệ phải TV</button><button type="button" data-v="top">Kệ trên TV</button><button type="button" data-v="bot">Tủ dưới TV</button><button type="button" data-v="g1">Tủ kính 1</button><button type="button" data-v="g2">Tủ kính 2</button><button type="button" data-v="wl">Tường trái</button><button type="button" data-v="wr">Tường phải</button><button type="button" data-v="b">Tường sau</button></div>
@@ -975,7 +983,7 @@ async function restore(file,note){const dec=new TextDecoder(),files=new Map();le
 $('restorebtn').onclick=()=>$('restore').click();
 $('restore').onchange=async()=>{const f=$('restore').files[0];$('restore').value='';if(!f)return;const note=t=>$('backupmsg').textContent=t;note('Đang đọc file ('+(f.size/1048576).toFixed(1)+' MB)…');
  try{const n=await restore(f,note);note('Đã nhập '+n+' mô hình. Đang mở lại app…');setTimeout(()=>location.reload(),1500)}catch(e){note('Chưa nhập được: '+(e?.message||'hãy thử lại.'))}};
-const VERSION=28;
+const VERSION=29;
 // ---- update the app from a downloaded zip, no computer needed ----
 const TYPES={html:'text/html; charset=utf-8',json:'application/json',webmanifest:'application/manifest+json',js:'text/javascript',png:'image/png',jpg:'image/jpeg',webp:'image/webp',woff:'font/woff',mp3:'audio/mpeg'};
 async function unzip(file){const buf=await file.arrayBuffer(),v=new DataView(buf),dec=new TextDecoder(),out=new Map();
@@ -1052,7 +1060,7 @@ const figOf=r=>items.find(f=>f.id===r.figureId);
 const cover=f=>f?(isSet(f)&&f.card)||ids(f,'stock')[0]||ids(f,'photo')[0]:'';
 const safeUrl=u=>/^https:\/\//i.test(u||'');
 function tab(p){if(p==='settings'){previews();tvListUi()}if(p===page&&!$(p).hidden){scrollTo({top:0,behavior:'smooth'});return}page=p;for(const s of ['home','room','review','plan','settings','keys']){$(s).hidden=s!==p;const b=$('t-'+s);s===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}
- $('add').hidden=p==='settings'||p==='keys'||p==='room';if(p==='room'){pickSlot=null;roomEdit=false;tvHeld=false;drawTv();setTimeout(drawRoom)}else tvStop();document.body.classList.toggle('inroom',p==='room');if(ADD[p])$('add').setAttribute('aria-label',ADD[p]);$('add').disabled=!(p==='home'?db&&!$('msg').textContent:ready[p]);scrollTo(0,0)}
+ $('add').hidden=p==='settings'||p==='keys'||p==='room';document.body.classList.toggle('inroom',p==='room');if(p==='room'){document.body.style.setProperty('--navh',document.querySelector('nav').offsetHeight+'px');pickSlot=null;roomEdit=false;roomFresh=true;tvHeld=false;drawTv();setTimeout(drawRoom)}else tvStop();if(ADD[p])$('add').setAttribute('aria-label',ADD[p]);$('add').disabled=!(p==='home'?db&&!$('msg').textContent:ready[p]);scrollTo(0,0)}
 for(const s of ['home','room','review','plan','settings','keys'])$('t-'+s).onclick=()=>tab(s);
 $('add').onclick=()=>page==='review'?editReview():page==='plan'?editPlan():open();
 // ---- display room: a bedroom in 3D, seen from any side; TV and cubby shelves on the walls ----
@@ -1327,28 +1335,43 @@ const VIEWS={all:null,tv:{t:[0,2.75,-4.25],yaw:0,d:5.3,p:.02},g1:{t:[-8,2.35,-2.
  top:{t:[0,4.1,-4.25],yaw:0,d:6,p:-.08},bot:{t:[0,.85,-4.25],yaw:0,d:5,p:.1},wl:{t:[-8.5,2.4,-.8],yaw:Math.PI/2,d:6.6,p:.02},wr:{t:[8.5,2.4,-.8],yaw:-Math.PI/2,d:6.6,p:.02},
  b:{t:[5.1,2.4,4.25],yaw:Math.PI,d:6.6,p:.02},pc:{t:[-6.2,1.35,2.6],yaw:2.36,d:5.6,p:.3}};
 let roomView='all';
-function goView(k){roomView=k;for(const b of $('rmviews').children)b.setAttribute('aria-pressed',b.dataset.v===k);
- let v=VIEWS[k];const c=$('r3');
- // stand far enough back to see a whole cabinet, whatever the shape of the screen
- if(v&&(k==='g1'||k==='g2'))v={...v,d:Math.min(8.2,Math.max(5,4.9*c.clientWidth/(c.clientHeight*1.01)))};
- rm3?.fly(v||rm3.OVER)}
+let rzoom=null,roomFresh=false;
+const YAW=[0,-Math.PI/2,Math.PI,Math.PI/2],aspect=()=>{const c=$('r3');return c.clientWidth/c.clientHeight||1};
+// how far back the whole room is seen from: closer on a tall screen so that it is not a thin strip
+const roomOver=()=>({t:[0,2.1,0],yaw:0,p:.14,d:Math.min(13.8,Math.max(6,8.6*aspect()/1.01))});
+// stand so that a wd x ht piece of wall fills the screen
+function fit(w,u,v,wd,ht,depth){const q=WALL[w],d=Math.max(wd*1.06,ht*1.2*aspect())/1.01+depth;
+ return {t:[q.o[0]+q.r[0]*u,v,q.o[2]+q.r[2]*u],yaw:YAW[w],d:Math.min(8.2,Math.max(1.6,d)),p:0}}
+function zoomTo(v,key){rzoom=key;$('rmx').hidden=key===null;rm3?.fly(v)}
+function goView(k){if($('room').hidden||!rm3)return;roomView=k;for(const b of $('rmviews').children)b.setAttribute('aria-pressed',b.dataset.v===k);
+ if(k==='all')return zoomTo(roomOver(),null);
+ if(k==='tv')return zoomTo(fit(0,TV.u+TV.w/2,TV.v+TV.h/2,TV.w,TV.h,.1),'tv');
+ zoomTo(VIEWS[k],k)}
+// the cabinet under a finger: a glass case, or one block of shelves
+function sectionAt(w,u,v){if(GLASS[w]!==undefined&&u>=GLASS[w]&&u<=GLASS[w]+3&&v<=4.6)return {key:'g'+w,view:fit(w,GLASS[w]+1.5,2.3,3,4.6,.6)};
+ const near=PLACES.find(s=>s.w===w&&s.style!=='glass'&&u>=s.u-.04&&u<s.u+CW+.04&&v>=s.v-.08&&v<s.v+CHT+.03);if(!near)return null;
+ const left=s=>s.u-s.k*CW,u0=left(near),tier=s=>s.v>=3.5?2:s.v>=1.45?1:0;
+ const mates=PLACES.filter(s=>s.w===w&&s.style!=='glass'&&Math.abs(left(s)-u0)<.01&&tier(s)===tier(near)),lo=Math.min(...mates.map(s=>s.v)),hi=Math.max(...mates.map(s=>s.v))+CHT;
+ return {key:w+':'+u0.toFixed(2)+':'+tier(near),view:fit(w,u0+PER*CW/2,(lo+hi)/2,PER*CW,hi-lo,.2)}}
 let painting=0;
 function drawRoom(){if($('room').hidden||painting)return;painting=requestAnimationFrame(()=>{painting=0;
  if(!rm3){rm3=makeRoom();if(!rm3){$('rmsum').textContent='Máy này không hiển thị được phòng 3D.';return}}
  const slots=roomSlots(),byId=new Map(items.map(f=>[f.id,f])),total=slots.filter(Boolean).length,sets=Math.max(1,Math.ceil(slots.length/SETN));
  roomSet%=sets;
+ if(roomFresh){roomFresh=false;rm3.stop();Object.assign(rm3.cam,roomOver());rzoom=null;$('rmx').hidden=true}
  $('rmsum').textContent=total+' mô hình';$('rmset').hidden=sets<2;$('rmset').textContent='Phòng '+(roomSet+1)+'/'+sets;
  $('rmedit').textContent=roomEdit?'✓ Xong':'✎ Sắp xếp';$('rmedit').setAttribute('aria-pressed',roomEdit);$('rmbar').hidden=!roomEdit;
  const chosen=pickSlot!==null?byId.get(slots[pickSlot]):null;
- $('rmhint').textContent=chosen?'Đã chọn '+chosen.name+'. Chạm ô muốn chuyển tới.':'Chọn một góc nhìn gần, chạm một hộp, rồi chạm ô khác để đổi chỗ.';
+ $('rmhint').textContent=chosen?'Đã chọn '+chosen.name+'. Chạm ô muốn chuyển tới.':'Chạm vào tủ để phóng to, chạm một hộp, rồi chạm ô khác để đổi chỗ.';
  for(let i=0;i<4;i++)rm3.paint(i,paintWall(i,slots,byId),slots.map(id=>byId.get(id)||null));
  drawTv()})}
 function roomTap(x,y){const h=rm3?.hit(x,y);if(!h)return;
- const far=rm3.cam.d>7;
- if(h.w===0&&h.u>TV.u&&h.u<TV.u+TV.w&&h.v>TV.v&&h.v<TV.v+TV.h){if(far)return goView('tv');return tvToggle()}
- // from far away a tap walks up to the spot that was tapped
- if(far){const w=WALL[h.w],face=[0,-Math.PI/2,Math.PI,Math.PI/2][h.w];for(const b of $('rmviews').children)b.setAttribute('aria-pressed',false);
-  return rm3.fly({t:[w.o[0]+w.r[0]*h.u,Math.min(4.2,Math.max(.9,h.v)),w.o[2]+w.r[2]*h.u],yaw:face,d:4,p:.02})}
+ if(h.w===0&&h.u>TV.u&&h.u<TV.u+TV.w&&h.v>TV.v&&h.v<TV.v+TV.h){if(rzoom!=='tv')return goView('tv');return tvToggle()}
+ // the first tap on a cabinet walks up to it, the next one picks a figure
+ const sec=sectionAt(h.w,h.u,h.v);
+ if(!sec){if(rzoom!==null)return;if(h.w===3&&h.u<5||h.w===2&&h.u>9.9)return goView('pc');
+  return zoomTo({t:[WALL[h.w].o[0]+WALL[h.w].r[0]*h.u,Math.min(4.2,Math.max(.9,h.v)),WALL[h.w].o[2]+WALL[h.w].r[2]*h.u],yaw:YAW[h.w],d:4,p:.02},'spot')}
+ if(rzoom!==sec.key)return zoomTo(sec.view,sec.key);
  const n=PLACES.findIndex(s=>s.w===h.w&&h.u>=s.u&&h.u<s.u+CW&&h.v>=s.v&&h.v<s.v+(s.style==='glass'?.82:CHT));if(n<0)return;
  const at=roomSet*SETN+n,f=items.find(f=>f.id===roomSlots()[at]);
  if(!roomEdit){if(f)show(f);return}
@@ -1370,12 +1393,13 @@ async function swapSlot(n,f){if(roomBusy)return;
   if(down.size>1){const [a,b]=[...down.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch&&d)cam.d=Math.min(20,Math.max(1.6,cam.d*pinch/d));pinch=d;rm3.redraw();return}
   if(start&&Math.hypot(e.clientX-start[0],e.clientY-start[1])>8)moved=true;if(!moved)return;
   const dx=e.clientX-was[0],dy=e.clientY-was[1];
-  if(cam.d>7){cam.yaw-=dx*.008;cam.p=Math.min(.45,Math.max(-.05,cam.p+dy*.003))}
+  if(rzoom===null){cam.yaw-=dx*.008;cam.p=Math.min(.45,Math.max(-.05,cam.p+dy*.003))}
   else{const k=cam.d/cv.clientWidth,r=[Math.cos(cam.yaw),0,-Math.sin(cam.yaw)];cam.t[0]=Math.min(HX,Math.max(-HX,cam.t[0]-r[0]*dx*k));cam.t[2]=Math.min(HZ,Math.max(-HZ,cam.t[2]-r[2]*dx*k));cam.t[1]=Math.min(4.6,Math.max(.6,cam.t[1]+dy*k))}
   rm3.redraw()});
  const up=e=>{if(!down.delete(e.pointerId))return;if(e.type==='pointerup'&&!moved&&!down.size)roomTap(e.clientX,e.clientY)};
  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
- addEventListener('resize',()=>rm3?.redraw())}
+ addEventListener('resize',()=>{if(document.body.classList.contains('inroom'))document.body.style.setProperty('--navh',document.querySelector('nav').offsetHeight+'px');rm3?.redraw()})}
+$('rmx').onclick=()=>goView('all');
 $('rmviews').onclick=e=>{const k=e.target.dataset.v;if(k)goView(k)};
 $('rmset').onclick=()=>{roomSet++;pickSlot=null;drawRoom()};
 $('rmedit').onclick=()=>{roomEdit=!roomEdit;pickSlot=null;drawRoom()};
