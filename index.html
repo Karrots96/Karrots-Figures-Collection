@@ -231,7 +231,7 @@ nav{gap:2px;padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom
 <div class="mut" id="backupmsg" role="status"></div>
 <div><strong>Cập nhật app</strong><div class="mut">Chọn file karrot-app.zip mới tải về (không cần giải nén). Dữ liệu được giữ nguyên.</div></div>
 <button type="button" id="updatebtn">⬆️ Nạp file cập nhật</button><input id="update" type="file" accept=".zip,application/zip" hidden><div class="mut" id="updatemsg" role="status"></div>
-<div class="mut">Bản độc lập 29</div>
+<div class="mut">Bản độc lập 30</div>
 <div class="mut" id="smsg" role="status"></div>
 </section>
 </div>
@@ -983,7 +983,7 @@ async function restore(file,note){const dec=new TextDecoder(),files=new Map();le
 $('restorebtn').onclick=()=>$('restore').click();
 $('restore').onchange=async()=>{const f=$('restore').files[0];$('restore').value='';if(!f)return;const note=t=>$('backupmsg').textContent=t;note('Đang đọc file ('+(f.size/1048576).toFixed(1)+' MB)…');
  try{const n=await restore(f,note);note('Đã nhập '+n+' mô hình. Đang mở lại app…');setTimeout(()=>location.reload(),1500)}catch(e){note('Chưa nhập được: '+(e?.message||'hãy thử lại.'))}};
-const VERSION=29;
+const VERSION=30;
 // ---- update the app from a downloaded zip, no computer needed ----
 const TYPES={html:'text/html; charset=utf-8',json:'application/json',webmanifest:'application/manifest+json',js:'text/javascript',png:'image/png',jpg:'image/jpeg',webp:'image/webp',woff:'font/woff',mp3:'audio/mpeg'};
 async function unzip(file){const buf=await file.arrayBuffer(),v=new DataView(buf),dec=new TextDecoder(),out=new Map();
@@ -1075,7 +1075,7 @@ const GLASS={3:5.2,1:.3},GV=[3.45,2.45,1.45,.45],GDEEP=.34;
 const LOW=[.16+CHT,.16],MID=[1.5+2*CHT,1.5+CHT,1.5],TOP=[3.52+CHT,3.52],FIVE=[.15,3.2,7,10.8,13.85];
 const PLACES=(()=>{const l=[];const row=(w,u,v,style,head)=>{for(let k=0;k<PER;k++)l.push({w,u:u+k*CW,v,style,k,head})};
  const L=[3.2,.15],R=[10.8,13.85];
- MID.forEach((v,i)=>{row(0,L[0],v,'rack',!i);row(0,R[0],v,'rack',!i);if(!i)row(0,FIVE[2],TOP[0],'rack',true)});
+ MID.forEach((v,i)=>{row(0,L[0],v,'rack',!i);row(0,R[0],v,'rack',!i)});
  MID.forEach((v,i)=>{row(0,L[1],v,'rack',!i);row(0,R[1],v,'rack',!i)});
  for(const n of [1,3,0,4])TOP.forEach((v,i)=>row(0,FIVE[n],v,'rack',!i));
  LOW.forEach((v,i)=>{for(const u of FIVE)row(0,u,v,'cube',!i)});
@@ -1086,7 +1086,9 @@ const SETN=PLACES.length,glassAt=n=>PLACES[n%SETN].style==='glass',flatFig=f=>!!
 // the saved order, holes included; new figures take the first free place
 function roomSlots(){const figs=items.filter(f=>!isSet(f)).sort((a,b)=>a.at-b.at),left=new Map(figs.map(f=>[f.id,flatFig(f)]));
  // Build-A-Figure and Custom stand in the glass cabinets, everything else on the shelves
- const slots=(cfg.room||[]).map((id,n)=>left.has(id)&&left.get(id)===glassAt(n)?(left.delete(id),id):null);
+ // an order saved before the row over the TV was taken away moves up by those six places
+ let saved=cfg.room||[];if(!cfg.roomv&&saved.length>12)saved=[...saved.slice(0,12),...saved.slice(18)];
+ const slots=saved.map((id,n)=>left.has(id)&&left.get(id)===glassAt(n)?(left.delete(id),id):null);
  for(const f of figs)if(left.has(f.id)){let n=0;while(slots[n]||glassAt(n)!==flatFig(f))n++;slots[n]=f.id}
  const out=Array.from(slots,x=>x||null);while(out.length&&!out[out.length-1])out.pop();return out}
 const flats=new Map();
@@ -1126,6 +1128,19 @@ function grain(p,x,y,w,h,a){if(!grainTile){grainTile=el('canvas');grainTile.widt
   for(let q=0;q<d.data.length;q+=4){r=(r*16807)%2147483647;const n=r%256;d.data[q]=d.data[q+1]=d.data[q+2]=n;d.data[q+3]=255}g.putImageData(d,0,0)}
  const g=p.g;g.save();g.globalAlpha=a;g.globalCompositeOperation='overlay';g.fillStyle=g.createPattern(grainTile,'repeat');g.fillRect(x,y,w,h);g.restore()}
 function shade(p,x0,y0,x1,y1,stops,x,y,w,h){const g=p.g.createLinearGradient(x0,y0,x1,y1);for(const [a,c] of stops)g.addColorStop(a,c);p.g.fillStyle=g;p.g.fillRect(x,y,w,h)}
+// the collection name over the TV, as big as the space allows, in the font chosen for the header
+let nameFont='';
+function wallName(p){const {g,X,Y,sx,sy}=p,st=getComputedStyle($('title')),up=st.textTransform==='uppercase',name=(cfg.name||"Karrot's Figures Collection").trim(),text=up?name.toLocaleUpperCase('vi'):name;
+ const font=px=>st.fontStyle+' '+st.fontWeight+' '+px+'px '+st.fontFamily,key=font(100)+text;
+ if(key!==nameFont){nameFont=key;document.fonts?.load(font(100),text).then(()=>drawRoom()).catch(()=>{})}
+ const maxw=4.3*sx,maxh=.84*sy,squeeze=sy/sx;g.save();g.textAlign='center';g.textBaseline='middle';g.font=font(100);
+ const size=lines=>Math.min(maxh/(lines.length*1.08),...lines.map(l=>100*maxw/(g.measureText(l).width*squeeze)));
+ let lines=[text];const words=text.split(/\s+/);
+ for(let k=1;k<words.length;k++){const two=[words.slice(0,k).join(' '),words.slice(k).join(' ')];if(size(two)>size(lines))lines=two}
+ const px=size(lines),color=/^#[0-9a-f]{6}$/i.test(cfg.titleColor||'')?cfg.titleColor:'#ffffff';
+ g.font=font(px);g.translate(X(8.5),Y(4.5));g.scale(squeeze,1);g.lineJoin='round';
+ lines.forEach((l,n)=>{const y=(n-(lines.length-1)/2)*px*1.08;g.shadowColor='#ff2b80';g.shadowBlur=px*.35;g.lineWidth=px*.09;g.strokeStyle='#14081c';g.strokeText(l,0,y);g.shadowBlur=px*.15;g.fillStyle=color;g.fillText(l,0,y)});
+ g.restore()}
 function paintWall(i,slots,byId){const w=WALL[i],p=painter(w.len,RH,w.len>9?4096:2048,1024),{g,R,T,X,Y,sx,sy}=p,W=p.c.width,H=p.c.height;
  shade(p,0,0,0,H,[[0,'#1b1c3a'],[.55,'#43457a'],[1,'#34355f']],0,0,W,H);grain(p,0,0,W,H,.3);
  shade(p,0,Y(RH-.2),0,Y(RH-1.3),[[0,'#8a4dffaa'],[1,'#8a4dff00']],0,Y(RH-.2),W,1.1*sy);shade(p,0,Y(.2),0,Y(.9),[[0,'#2f7bff99'],[1,'#2f7bff00']],0,Y(.9),W,.7*sy);
@@ -1166,7 +1181,7 @@ const hex=(u,v,r,col)=>{g.save();g.shadowColor=col;g.shadowBlur=.16*sy;g.fillSty
    R(s.u+.01,s.v,CW-.02,.07,'#15131a');T(f.name,s.u+CW/2,s.v+.035,.052,'#fff',CW-.05)}
   else{if(!glass)R(s.u+.006,s.v,CW-.012,.07,cube?'#ece7da':'#1b191f');if(roomEdit){g.strokeStyle=cube?'#00000077':'#ffffff66';g.lineWidth=3;g.setLineDash([10,8]);g.strokeRect(X(bx),Y(bv+bh),bw*sx,bh*sy);g.setLineDash([])}}
   if(pickSlot===at){g.strokeStyle='#ffc62b';g.lineWidth=.035*sx;g.strokeRect(X(bx-.02),Y(bv+bh+.02),(bw+.04)*sx,(bh+.04)*sy)}}
- if(w.name==='front'){T(cfg.name||"Karrot's Figures Collection",8.5,4.94,.2,'#fff',5,'#ff2b44');{const l=g.createRadialGradient(X(8.5),Y(2.75),0,X(8.5),Y(2.75),3.4*sx);l.addColorStop(0,'#5fa8ff66');l.addColorStop(1,'#5fa8ff00');g.fillStyle=l;g.fillRect(X(5.1),Y(4.7),6.8*sx,4*sy)}}
+ if(w.name==='front'){wallName(p);{const l=g.createRadialGradient(X(8.5),Y(2.75),0,X(8.5),Y(2.75),3.4*sx);l.addColorStop(0,'#5fa8ff66');l.addColorStop(1,'#5fa8ff00');g.fillStyle=l;g.fillRect(X(5.1),Y(4.7),6.8*sx,4*sy)}}
  return p.c}
 function paintFloor(){const p=painter(17,8.5,2048,1024),{g,R,X,Y,sx,sy}=p;let r=11;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
  R(0,0,17,8.5,'#8d5f38');
@@ -1383,7 +1398,7 @@ async function swapSlot(n,f){if(roomBusy)return;
  const slots=roomSlots();while(slots.length<=Math.max(n,pickSlot))slots.push(null);
  [slots[n],slots[pickSlot]]=[slots[pickSlot],slots[n]];while(slots.length&&!slots[slots.length-1])slots.pop();
  pickSlot=null;roomBusy=true;
- try{await saveCfg({room:slots})}catch{$('rmhint').textContent='Chưa lưu được, hãy thử lại.';roomBusy=false;return}
+ try{await saveCfg({room:slots,roomv:2})}catch{$('rmhint').textContent='Chưa lưu được, hãy thử lại.';roomBusy=false;return}
  roomBusy=false;drawRoom()}
 // one finger turns the room (or slides along a wall when close), two fingers zoom, a tap picks
 {const cv=$('r3'),down=new Map();let start=null,moved=false,pinch=0;
