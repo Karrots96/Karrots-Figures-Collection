@@ -210,6 +210,8 @@ nav{gap:2px;padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom
 <div><strong>Phông chữ tên bộ sưu tập</strong><div class="fonts" id="fonts"></div></div>
 <label>Màu tên bộ sưu tập<input id="tcolor" type="color" value="#ffffff"></label>
 <button type="button" id="tdef">Màu tên mặc định</button>
+<div><strong>Đèn neon tên trong phòng</strong><div class="sw" id="nsw"></div></div>
+<label>Màu neon khác<input id="neon" type="color" value="#ff2d9a"></label>
 <label>Âm lượng nhạc: <span id="volv">80%</span><input id="vol" type="range" min="0" max="100" step="5" value="80"></label>
 <label class="chk"><input type="checkbox" id="intron" checked> Phát nhạc khi mở app</label>
 <input id="tfile" type="file" accept="audio/*,video/mp4,video/webm,.mp3,.m4a,.wav" hidden>
@@ -231,7 +233,7 @@ nav{gap:2px;padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom
 <div class="mut" id="backupmsg" role="status"></div>
 <div><strong>Cập nhật app</strong><div class="mut">Chọn file karrot-app.zip mới tải về (không cần giải nén). Dữ liệu được giữ nguyên.</div></div>
 <button type="button" id="updatebtn">⬆️ Nạp file cập nhật</button><input id="update" type="file" accept=".zip,application/zip" hidden><div class="mut" id="updatemsg" role="status"></div>
-<div class="mut">Bản độc lập 30</div>
+<div class="mut">Bản độc lập 31</div>
 <div class="mut" id="smsg" role="status"></div>
 </section>
 </div>
@@ -794,6 +796,9 @@ $('sw').append(...[['Đỏ','#c8102e'],['Xanh dương','#1666d9'],['Xanh lá','#
 $('vol').oninput=()=>{$('volv').textContent=$('vol').value+'%';level($('vol').value/100)};
 $('vol').onchange=()=>saveCfg({volume:Number($('vol').value)}).then(()=>say('Đã lưu âm lượng.'),fail);
 $('fonts').append(...Object.entries(FONTS).map(([k,[n]])=>{const b=el('button','',n);b.type='button';b.dataset.k=k;b.disabled=true;if(k)fontStyle(b,k);b.onclick=()=>saveCfg({font:k}).then(()=>say('Đã lưu phông chữ.'),fail);return b}));
+const setNeon=c=>saveCfg({neon:c}).then(()=>{$('neon').value=c;say('Đã đổi màu neon.')},fail);
+$('nsw').append(...[['Hồng','#ff2d9a'],['Đỏ','#ff2030'],['Cam','#ff7a10'],['Vàng','#ffd21a'],['Xanh lá','#22ff6a'],['Xanh ngọc','#10e8ff'],['Xanh dương','#2a6bff'],['Tím','#a435ff']].map(([n,c])=>{const b=el('button');b.type='button';b.style.background=c;b.style.boxShadow='0 0 10px '+c;b.setAttribute('aria-label','Neon '+n);b.onclick=()=>setNeon(c);return b}));
+$('neon').onchange=()=>setNeon($('neon').value);
 $('tcolor').oninput=()=>$('title').style.setProperty('--tc',$('tcolor').value);
 const setTitle=c=>saveCfg({titleColor:c}).then(()=>say('Đã lưu màu tên.'),fail);
 $('tcolor').onchange=()=>setTitle($('tcolor').value);$('tdef').onclick=()=>setTitle('');
@@ -983,7 +988,7 @@ async function restore(file,note){const dec=new TextDecoder(),files=new Map();le
 $('restorebtn').onclick=()=>$('restore').click();
 $('restore').onchange=async()=>{const f=$('restore').files[0];$('restore').value='';if(!f)return;const note=t=>$('backupmsg').textContent=t;note('Đang đọc file ('+(f.size/1048576).toFixed(1)+' MB)…');
  try{const n=await restore(f,note);note('Đã nhập '+n+' mô hình. Đang mở lại app…');setTimeout(()=>location.reload(),1500)}catch(e){note('Chưa nhập được: '+(e?.message||'hãy thử lại.'))}};
-const VERSION=30;
+const VERSION=31;
 // ---- update the app from a downloaded zip, no computer needed ----
 const TYPES={html:'text/html; charset=utf-8',json:'application/json',webmanifest:'application/manifest+json',js:'text/javascript',png:'image/png',jpg:'image/jpeg',webp:'image/webp',woff:'font/woff',mp3:'audio/mpeg'};
 async function unzip(file){const buf=await file.arrayBuffer(),v=new DataView(buf),dec=new TextDecoder(),out=new Map();
@@ -1059,7 +1064,7 @@ const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const figOf=r=>items.find(f=>f.id===r.figureId);
 const cover=f=>f?(isSet(f)&&f.card)||ids(f,'stock')[0]||ids(f,'photo')[0]:'';
 const safeUrl=u=>/^https:\/\//i.test(u||'');
-function tab(p){if(p==='settings'){previews();tvListUi()}if(p===page&&!$(p).hidden){scrollTo({top:0,behavior:'smooth'});return}page=p;for(const s of ['home','room','review','plan','settings','keys']){$(s).hidden=s!==p;const b=$('t-'+s);s===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}
+function tab(p){if(p==='settings'){previews();tvListUi();$('neon').value=neonColor()}if(p===page&&!$(p).hidden){scrollTo({top:0,behavior:'smooth'});return}page=p;for(const s of ['home','room','review','plan','settings','keys']){$(s).hidden=s!==p;const b=$('t-'+s);s===p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}
  $('add').hidden=p==='settings'||p==='keys'||p==='room';document.body.classList.toggle('inroom',p==='room');if(p==='room'){document.body.style.setProperty('--navh',document.querySelector('nav').offsetHeight+'px');pickSlot=null;roomEdit=false;roomFresh=true;tvHeld=false;drawTv();setTimeout(drawRoom)}else tvStop();if(ADD[p])$('add').setAttribute('aria-label',ADD[p]);$('add').disabled=!(p==='home'?db&&!$('msg').textContent:ready[p]);scrollTo(0,0)}
 for(const s of ['home','room','review','plan','settings','keys'])$('t-'+s).onclick=()=>tab(s);
 $('add').onclick=()=>page==='review'?editReview():page==='plan'?editPlan():open();
@@ -1128,6 +1133,7 @@ function grain(p,x,y,w,h,a){if(!grainTile){grainTile=el('canvas');grainTile.widt
   for(let q=0;q<d.data.length;q+=4){r=(r*16807)%2147483647;const n=r%256;d.data[q]=d.data[q+1]=d.data[q+2]=n;d.data[q+3]=255}g.putImageData(d,0,0)}
  const g=p.g;g.save();g.globalAlpha=a;g.globalCompositeOperation='overlay';g.fillStyle=g.createPattern(grainTile,'repeat');g.fillRect(x,y,w,h);g.restore()}
 function shade(p,x0,y0,x1,y1,stops,x,y,w,h){const g=p.g.createLinearGradient(x0,y0,x1,y1);for(const [a,c] of stops)g.addColorStop(a,c);p.g.fillStyle=g;p.g.fillRect(x,y,w,h)}
+const neonColor=()=>/^#[0-9a-f]{6}$/i.test(cfg.neon||'')?cfg.neon:'#ff2d9a';
 // the collection name over the TV, as big as the space allows, in the font chosen for the header
 let nameFont='';
 function wallName(p){const {g,X,Y,sx,sy}=p,st=getComputedStyle($('title')),up=st.textTransform==='uppercase',name=(cfg.name||"Karrot's Figures Collection").trim(),text=up?name.toLocaleUpperCase('vi'):name;
@@ -1137,9 +1143,16 @@ function wallName(p){const {g,X,Y,sx,sy}=p,st=getComputedStyle($('title')),up=st
  const size=lines=>Math.min(maxh/(lines.length*1.08),...lines.map(l=>100*maxw/(g.measureText(l).width*squeeze)));
  let lines=[text];const words=text.split(/\s+/);
  for(let k=1;k<words.length;k++){const two=[words.slice(0,k).join(' '),words.slice(k).join(' ')];if(size(two)>size(lines))lines=two}
- const px=size(lines),color=/^#[0-9a-f]{6}$/i.test(cfg.titleColor||'')?cfg.titleColor:'#ffffff';
- g.font=font(px);g.translate(X(8.5),Y(4.5));g.scale(squeeze,1);g.lineJoin='round';
- lines.forEach((l,n)=>{const y=(n-(lines.length-1)/2)*px*1.08;g.shadowColor='#ff2b80';g.shadowBlur=px*.35;g.lineWidth=px*.09;g.strokeStyle='#14081c';g.strokeText(l,0,y);g.shadowBlur=px*.15;g.fillStyle=color;g.fillText(l,0,y)});
+ const px=size(lines),color=neonColor(),n=parseInt(color.slice(1),16),rgb=[n>>16,n>>8&255,n&255],light=k=>'rgb('+rgb.map(c=>Math.round(c+(255-c)*k)).join(',')+')';
+ // a dark sign board with a neon frame, so that the tubes stand out
+ const x=X(6.34),y=Y(4.95),bw=4.32*sx,bh=.9*sy;g.fillStyle='#0b0713';g.fillRect(x,y,bw,bh);
+ const halo=g.createRadialGradient(0,0,0,0,0,1);halo.addColorStop(0,'rgba('+rgb+',.55)');halo.addColorStop(1,'rgba('+rgb+',0)');g.save();g.beginPath();g.rect(x,y,bw,bh);g.clip();g.translate(X(8.5),Y(4.5));g.scale(bw*.55,bh*.75);g.fillStyle=halo;g.fillRect(-1,-1,2,2);g.restore();
+ g.shadowColor=color;g.shadowBlur=.12*sy;g.strokeStyle=color;g.lineWidth=.035*sy;g.strokeRect(x+.03*sx,y+.03*sy,bw-.06*sx,bh-.06*sy);g.strokeStyle=light(.7);g.lineWidth=.01*sy;g.strokeRect(x+.03*sx,y+.03*sy,bw-.06*sx,bh-.06*sy);
+ g.font=font(px*.92);g.translate(X(8.5),Y(4.5));g.scale(squeeze,1);g.lineJoin=g.lineCap='round';
+ lines.forEach((l,n)=>{const ly=(n-(lines.length-1)/2)*px*1.04;
+  // wide glow, the coloured tube, then its white-hot middle
+  g.shadowColor=color;g.strokeStyle=color;g.lineWidth=px*.13;for(const b of [.75,.4,.18]){g.shadowBlur=px*b;g.strokeText(l,0,ly)}
+  g.shadowBlur=px*.08;g.shadowColor='#fff';g.fillStyle=light(.82);g.fillText(l,0,ly);g.shadowBlur=0;g.strokeStyle=light(.5);g.lineWidth=px*.02;g.strokeText(l,0,ly)});
  g.restore()}
 function paintWall(i,slots,byId){const w=WALL[i],p=painter(w.len,RH,w.len>9?4096:2048,1024),{g,R,T,X,Y,sx,sy}=p,W=p.c.width,H=p.c.height;
  shade(p,0,0,0,H,[[0,'#1b1c3a'],[.55,'#43457a'],[1,'#34355f']],0,0,W,H);grain(p,0,0,W,H,.3);
