@@ -242,7 +242,7 @@ nav{gap:2px;padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom
 <div class="mut" id="backupmsg" role="status"></div>
 <div><strong>Cập nhật app</strong><div class="mut">Chọn file karrot-app.zip mới tải về (không cần giải nén). Dữ liệu được giữ nguyên.</div></div>
 <button type="button" id="updatebtn">⬆️ Nạp file cập nhật</button><input id="update" type="file" accept=".zip,application/zip" hidden><div class="mut" id="updatemsg" role="status"></div>
-<div class="mut">Bản độc lập 47</div>
+<div class="mut">Bản độc lập 48</div>
 <div class="mut" id="smsg" role="status"></div>
 </section>
 </div>
@@ -1064,7 +1064,7 @@ async function restore(file,note){const dec=new TextDecoder(),files=new Map();le
 $('restorebtn').onclick=()=>$('restore').click();
 $('restore').onchange=async()=>{const f=$('restore').files[0];$('restore').value='';if(!f)return;const note=t=>$('backupmsg').textContent=t;note('Đang đọc file ('+(f.size/1048576).toFixed(1)+' MB)…');
  try{const n=await restore(f,note);note('Đã nhập '+n+' mô hình. Đang mở lại app…');setTimeout(()=>location.reload(),1500)}catch(e){note('Chưa nhập được: '+(e?.message||'hãy thử lại.'))}};
-const VERSION=47;
+const VERSION=48;
 // ---- update the app from a downloaded zip, no computer needed ----
 const TYPES={html:'text/html; charset=utf-8',json:'application/json',webmanifest:'application/manifest+json',js:'text/javascript',png:'image/png',jpg:'image/jpeg',webp:'image/webp',woff:'font/woff',mp3:'audio/mpeg'};
 async function unzip(file){const buf=await file.arrayBuffer(),v=new DataView(buf),dec=new TextDecoder(),out=new Map();
@@ -1481,7 +1481,7 @@ function makeRoom(){const cv=$('r3'),gl=cv.getContext('webgl',{antialias:true});
  let xf=null;const tp=p=>xf?xf.p(p):p,tv=v=>xf?xf.v(v):v;
  const quad=(list,o,r,u,k,uv=[0,1,1,0])=>{o=tp(o);r=tv(r);u=tv(u);const b=o.map((x,i)=>x+r[i]),c=b.map((x,i)=>x+u[i]),d=o.map((x,i)=>x+u[i]),[s0,t0,s1,t1]=uv;
   list.push(...o,s0,t0,k,...b,s1,t0,k,...c,s1,t1,k,...o,s0,t0,k,...c,s1,t1,k,...d,s0,t1,k)};
- const mesh=(list,tex,side)=>{const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(list),gl.STATIC_DRAW);return {buf,n:list.length/6,tex,side}};
+ const mesh=(list,tex,side)=>{const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(list),gl.STATIC_DRAW);const bb=[1/0,1/0,1/0,-1/0,-1/0,-1/0];for(let i=0;i<list.length;i++){const k=i%6;if(k<3){if(list[i]<bb[k])bb[k]=list[i];if(list[i]>bb[k+3])bb[k+3]=list[i]}}return {buf,n:list.length/6,tex,side,bb}};
  // side = only seen from the face it shows
  const panel=(o,r,u,tex,k,side)=>{const l=[];quad(l,o,r,u,k);const q=mesh(l,tex,side);q.o=tp(o);q.nor=tv([r[1]*u[2]-r[2]*u[1],r[2]*u[0]-r[0]*u[2],r[0]*u[1]-r[1]*u[0]]);return q};
  const panels=[],soft=[],walls=WALL.map(w=>{const q=panel(w.o,w.r.map(x=>x*w.len),[0,RH,0],null,1,true);q.lit=1;q.extra=[];panels.push(q);return q});
@@ -1698,9 +1698,9 @@ function makeRoom(){const cv=$('r3'),gl=cv.getContext('webgl',{antialias:true});
   const face=(o,r,up,tex,l=.8)=>panels.push(lit(panel(o,r,up,tex,1,true),l));
   look('');
   // places for figures, all outside the barricade
-  for(const z of [-1.36,1.36])for(let k=0;k<7;k++)CROWD.push({x:rx+.95-k*.42,z:cz+z});
+  for(const z of [-1.52,1.52])for(let k=0;k<7;k++)CROWD.push({x:rx+.95-k*.42,z:cz+z});
   for(let k=0;k<5;k++)CROWD.push({x:x1-.15,z:cz-.9+k*.45});
-  for(const z of [-1.86,1.86])for(let k=0;k<8;k++)CROWD.push({x:rx+1.35-k*.46,z:cz+z});
+  for(const z of [-2.02,2.02])for(let k=0;k<8;k++)CROWD.push({x:rx+1.35-k*.46,z:cz+z});
   for(const x of [-6.1,-6.65])for(const z of [-1.4,-.85,.85,1.4])CROWD.push({x,z:cz+z});for(const q of CROWD)q.y=top+.008;
   for(const x of [x0+.1,(x0+x1)/2,x1-.2])for(const z of [cz-hz+.08,cz+hz-.18])block(x,0,z,.1,top-.1,.1,wood);
   block(x0,top-.1,cz-hz,L,.1,2*hz,wood);
@@ -1712,7 +1712,7 @@ function makeRoom(){const cv=$('r3'),gl=cv.getContext('webgl',{antialias:true});
      for(const q of CROWD){const px=(cz+hz-q.z)/(2*hz)*768,py=(q.x-x0)/L*1024;g.strokeStyle='#22e4ffaa';g.lineWidth=3;g.beginPath();g.ellipse(px,py,24,24,0,0,7);g.stroke();word(g,'+',px,py,34,'#22e4ffaa')}}),.75);
   // the ringside mat and the barricade around it, in the proportions of the playset
   const logo=(g,x,y)=>{word(g,'KARROT',x,y-13,34,'#fff');word(g,'WRESTLING',x,y+17,20,'#ff3048')};
-  const mx0=rx-1.2*R,mx1=rx+R,mw=.785*R;
+  const mx0=rx-1.22*R,mx1=rx+1.12*R,mw=.985*R;
   face([mx1,top+.007,cz+mw],[0,0,-2*mw],[-(mx1-mx0),0,0],put(surf(512,720),'#0f0f13',g=>{const r=seeded(23);for(let i=0;i<900;i++){g.fillStyle='rgba(255,255,255,'+(r()*.05)+')';g.fillRect(r()*512,r()*720,2+r()*30,1)}logo(g,96,36);logo(g,416,36);logo(g,96,684);logo(g,416,684)}),.9);
   const panelTex=put(surf(128,128),'#1b1b20',g=>{g.fillStyle='#3a3b43';g.fillRect(0,0,128,14);g.fillStyle='#0b0b0e';g.fillRect(0,0,3,128);g.fillRect(125,0,3,128);g.fillStyle='#25252c';for(const x of [14,70])g.fillRect(x,30,44,80);g.fillStyle='#101014';g.fillRect(0,116,128,12)});
   const capTex=plain('#34353d'),BH=.24,BT=.035;
@@ -1720,7 +1720,7 @@ function makeRoom(){const cv=$('r3'),gl=cv.getContext('webgl',{antialias:true});
    for(let i=0;i<n;i++){const x=a[0]+dx*i/n,z=a[1]+dz*i/n,sx=dx/n,sz=dz/n;
     face([x+px,top,z+pz],[sx,0,sz],[0,BH,0],panelTex,.95);face([x+sx-px,top,z+sz-pz],[-sx,0,-sz],[0,BH,0],panelTex,.8);face([x+px,top+BH,z+pz],[sx,0,sz],[-2*px,0,-2*pz],capTex,1)}
    for(const [x,z] of [a,b])block(x-BT,top,z-BT,2*BT,BH+.004,2*BT,blk)};
-  const path=[[1.16,.27],[.95,.27],[.95,.54],[.8,.7],[-.72,.7],[-.88,.54],[-.88,-.54],[-.72,-.7],[.8,-.7],[.95,-.54],[.95,-.27],[1.16,-.27]].map(([u,w])=>[rx-u*R,cz-w*R]);
+  const path=[[1.18,.32],[1.07,.32],[1.07,.74],[.9,.92],[-.88,.92],[-1.05,.74],[-1.05,-.74],[-.88,-.92],[.9,-.92],[1.07,-.74],[1.07,-.32],[1.18,-.32]].map(([u,w])=>[rx-u*R,cz-w*R]);
   for(let i=0;i<path.length-1;i++)wall(path[i],path[i+1]);
   // the built-in ring; a ring file of your own takes its place
   const ringFrom=panels.length;
@@ -1863,6 +1863,7 @@ function makeRoom(){const cv=$('r3'),gl=cv.getContext('webgl',{antialias:true});
   const u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];return {e,f,r,u}};
  const matrix=()=>{const {e,f,r,u}=basis(),dot=a=>a[0]*e[0]+a[1]*e[1]+a[2]*e[2],sx=1/TH,sy=size[0]/size[1]/TH,n=.05,z=60,A=(z+n)/(z-n),B=-2*z*n/(z-n);
   return new Float32Array([r[0]*sx,u[0]*sy,f[0]*A,f[0], r[1]*sx,u[1]*sy,f[1]*A,f[1], r[2]*sx,u[2]*sy,f[2]*A,f[2], -dot(r)*sx,-dot(u)*sy,-dot(f)*A+B,-dot(f)])};
+ const outWall=(q,e)=>{const b=q.bb,n=.5;return !!b&&(e[2]<-HZ&&b[5]<-HZ+n||e[2]>HB&&b[2]>HB-n||e[0]<-HX&&b[3]<-HX+n||e[0]>HX&&b[0]>HX-n)};
  const facing=(q,e)=>q.nor[0]*(e[0]-q.o[0])+q.nor[1]*(e[1]-q.o[1])+q.nor[2]*(e[2]-q.o[2])>0;
  function frame(){asked=false;if($('room').hidden)return;
   if(aim){let far=0;for(const k of ['yaw','d','p']){const gap=aim[k]-cam[k];cam[k]+=gap*.2;far+=Math.abs(gap)}aim.t.forEach((x,i)=>{const gap=x-cam.t[i];cam.t[i]+=gap*.2;far+=Math.abs(gap)});if(far<.01){Object.assign(cam,JSON.parse(JSON.stringify(aim)));aim=null}}
@@ -1876,7 +1877,7 @@ function makeRoom(){const cv=$('r3'),gl=cv.getContext('webgl',{antialias:true});
   if(playing){try{texture(coverOn(viewC,film,film.videoWidth,film.videoHeight),view.tex)}catch{}}
   const m=matrix(),e=eye();gl.uniformMatrix4fv(um,false,m);
   const now=ledNow();const draw=(q,tex)=>{ledSet(q,now);gl.bindBuffer(gl.ARRAY_BUFFER,q.buf);gl.vertexAttribPointer(ap,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(at,2,gl.FLOAT,false,24,12);gl.vertexAttribPointer(aa,1,gl.FLOAT,false,24,20);gl.bindTexture(gl.TEXTURE_2D,tex||q.tex);const l=dark()?q.lit??.26:1;if(q.fx>1){const s=q.fx===3?(dark()?1:.42)*now.pulse:now.pulse;gl.uniform3f(ud,s,s,s)}else{const p=q.fx===1&&now.cloud?.55+.45*now.pulse:1;l<1?gl.uniform3f(ud,l*.9*p,l*.88*p,Math.min(1,l*1.15)*p):gl.uniform3f(ud,p,p,p)}gl.drawArrays(gl.TRIANGLES,0,q.n)};
-  const bare=rzoom==='window'||rzoom==='lift',behind=e[2]>HB;for(const q of panels){if(behind&&setOwn.includes(q))continue;if(!q.tex||q.side&&!facing(q,e)||bare&&(q.front||q===ceiling&&rzoom==='window')||ringGlb&&ringOwn.includes(q)||setGlb&&setOwn.includes(q))continue;draw(q,q===screen&&videoTex&&video.currentTime>0?videoTex:null);if(q.extra)for(const m of q.extra)if(!m.glass)draw(m)}
+  const bare=rzoom==='window'||rzoom==='lift',behind=e[2]>HB;for(const q of panels){if(behind&&setOwn.includes(q))continue;if(!q.tex||outWall(q,e)||q.side&&!facing(q,e)||bare&&(q.front||q===ceiling&&rzoom==='window')||ringGlb&&ringOwn.includes(q)||setGlb&&setOwn.includes(q))continue;draw(q,q===screen&&videoTex&&video.currentTime>0?videoTex:null);if(q.extra)for(const m of q.extra)if(!m.glass)draw(m)}
   if(!bare){for(const m of ringGlb||[])draw(m);if(!behind){for(const m of setGlb||[])draw(m);stageDraw(draw)}crowdDraw(local(e),draw)}
   gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ZERO,gl.ONE);gl.depthMask(false);gl.uniform1f(ug,1);
   for(const q of walls)if(facing(q,e))for(const m of q.extra)if(m.glass)draw(m);
