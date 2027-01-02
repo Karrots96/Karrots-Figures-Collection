@@ -242,7 +242,7 @@ nav{gap:2px;padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom
 <div class="mut" id="backupmsg" role="status"></div>
 <div><strong>Cập nhật app</strong><div class="mut">Chọn file karrot-app.zip mới tải về (không cần giải nén). Dữ liệu được giữ nguyên.</div></div>
 <button type="button" id="updatebtn">⬆️ Nạp file cập nhật</button><input id="update" type="file" accept=".zip,application/zip" hidden><div class="mut" id="updatemsg" role="status"></div>
-<div class="mut">Bản độc lập 48</div>
+<div class="mut">Bản độc lập 49</div>
 <div class="mut" id="smsg" role="status"></div>
 </section>
 </div>
@@ -1064,7 +1064,7 @@ async function restore(file,note){const dec=new TextDecoder(),files=new Map();le
 $('restorebtn').onclick=()=>$('restore').click();
 $('restore').onchange=async()=>{const f=$('restore').files[0];$('restore').value='';if(!f)return;const note=t=>$('backupmsg').textContent=t;note('Đang đọc file ('+(f.size/1048576).toFixed(1)+' MB)…');
  try{const n=await restore(f,note);note('Đã nhập '+n+' mô hình. Đang mở lại app…');setTimeout(()=>location.reload(),1500)}catch(e){note('Chưa nhập được: '+(e?.message||'hãy thử lại.'))}};
-const VERSION=48;
+const VERSION=49;
 // ---- update the app from a downloaded zip, no computer needed ----
 const TYPES={html:'text/html; charset=utf-8',json:'application/json',webmanifest:'application/manifest+json',js:'text/javascript',png:'image/png',jpg:'image/jpeg',webp:'image/webp',woff:'font/woff',mp3:'audio/mpeg'};
 async function unzip(file){const buf=await file.arrayBuffer(),v=new DataView(buf),dec=new TextDecoder(),out=new Map();
@@ -1707,9 +1707,8 @@ function makeRoom(){const cv=$('r3'),gl=cv.getContext('webgl',{antialias:true});
   face([x1,top-.3,cz+hz],[-L,0,0],[0,.3,0],T.skirt.tex,.9);face([x0,top-.3,cz-hz],[L,0,0],[0,.3,0],T.skirt.tex,.9);face([x1+.002,top-.3,cz+hz],[0,0,-2*hz],[0,.3,0],T.skirt.tex,.9);
   // the floor of the arena, with a mark wherever a figure can stand
   const fl=surf(768,1024);
-  face([x1-.02,top+.004,cz+hz-.02],[0,0,-(2*hz-.04)],[-(L-.04),0,0],put(fl,'#14121c',g=>{g.strokeStyle='#2c2940';g.lineWidth=2;for(let x=0;x<768;x+=32){g.beginPath();g.moveTo(x,0);g.lineTo(x,1024);g.stroke()}for(let y=0;y<1024;y+=32){g.beginPath();g.moveTo(0,y);g.lineTo(768,y);g.stroke()}
-     g.strokeStyle='#ffd21a';g.lineWidth=6;g.strokeRect(10,10,748,1004);
-     for(const q of CROWD){const px=(cz+hz-q.z)/(2*hz)*768,py=(q.x-x0)/L*1024;g.strokeStyle='#22e4ffaa';g.lineWidth=3;g.beginPath();g.ellipse(px,py,24,24,0,0,7);g.stroke();word(g,'+',px,py,34,'#22e4ffaa')}}),.75);
+  face([x1-.02,top+.004,cz+hz-.02],[0,0,-(2*hz-.04)],[-(L-.04),0,0],put(fl,'#0f0f13',g=>{const r=seeded(23);for(let i=0;i<2600;i++){g.fillStyle='rgba(255,255,255,'+(r()*.05)+')';g.fillRect(r()*768,r()*1024,2+r()*34,1)}
+     for(const q of CROWD){const px=(cz+hz-q.z)/(2*hz)*768,py=(q.x-x0)/L*1024;g.strokeStyle='#22e4ffaa';g.lineWidth=3;g.beginPath();g.ellipse(px,py,24,24,0,0,7);g.stroke();word(g,'+',px,py,34,'#22e4ffaa')}}),.9);
   // the ringside mat and the barricade around it, in the proportions of the playset
   const logo=(g,x,y)=>{word(g,'KARROT',x,y-13,34,'#fff');word(g,'WRESTLING',x,y+17,20,'#ff3048')};
   const mx0=rx-1.22*R,mx1=rx+1.12*R,mw=.985*R;
